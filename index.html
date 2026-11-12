@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACCUPLACER Practice Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: one narrow study column; test screens show passage above question on phones, side by side on wide screens */
+  --bg:#f4f6fa; --surface:#ffffff; --ink:#18202c; --muted:#5b6578; --line:#dde2ec;
+  --accent:#2a55a6; --accent-ink:#ffffff; --accent-soft:#e7eefb; --mark:#ffe58a;
+  --good:#1d7a46; --good-soft:#e3f4ea; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#9a6700;
+  --display:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --read:"Source Serif 4",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151c; --surface:#1a202a; --ink:#e8ecf3; --muted:#9aa4b6; --line:#2c3442;
+    --accent:#7ea4ec; --accent-ink:#0f1520; --accent-soft:#1f2b42; --mark:#6b5a12;
+    --good:#5cc98a; --good-soft:#163024; --bad:#f08b83; --bad-soft:#3a1d1b; --warn:#e2b24d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11151c; --surface:#1a202a; --ink:#e8ecf3; --muted:#9aa4b6; --line:#2c3442;
+  --accent:#7ea4ec; --accent-ink:#0f1520; --accent-soft:#1f2b42; --mark:#6b5a12;
+  --good:#5cc98a; --good-soft:#163024; --bad:#f08b83; --bad-soft:#3a1d1b; --warn:#e2b24d;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.brand{font-weight:700;letter-spacing:-.01em}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:1px solid transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:6px 10px;border-radius:8px;cursor:pointer}
+nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:26px} h2{font-size:20px} h3{font-size:16px}
+p{margin:0}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.btn{font:inherit;font-weight:600;border-radius:8px;padding:10px 16px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,nav button:focus-visible,.opt:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,input[type=text]{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill.good{background:var(--good-soft);color:var(--good)} .pill.bad{background:var(--bad-soft);color:var(--bad)}
+.notice{border-left:4px solid var(--warn);padding:10px 12px;background:var(--surface);border-radius:6px;font-size:14px}
+/* test */
+.testwrap{display:grid;gap:16px}
+@media (min-width:860px){.testwrap.has-passage{grid-template-columns:1.1fr 1fr;align-items:start}}
+.passage{font-family:var(--read);font-size:17px;line-height:1.65;max-height:70vh;overflow:auto}
+.passage p+p{margin-top:12px}
+.prompt{font-family:var(--read);font-size:18px;line-height:1.6}
+u.ul{text-decoration:none;background:var(--mark);padding:0 2px;border-bottom:2px solid var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px;cursor:pointer}
+.opt .k{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt[aria-pressed="true"] .k{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.opt.right{border-color:var(--good);background:var(--good-soft)} .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.progress{height:6px;background:var(--line);border-radius:4px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--accent)}
+/* tables & charts */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.big{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
+.tbar{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr 52px;gap:10px;align-items:center;font-size:14px}
+.tbar .track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.tbar .fill{height:100%}
+.review{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}
+.check label{cursor:pointer}
+svg text{fill:var(--muted);font-family:var(--body);font-size:11px}
+.lesson{max-width:72ch}
+.lesson h3{margin:22px 0 8px;font-size:17px}
+.lesson p,.lesson ul,.lesson ol{margin:0 0 10px}
+.lesson li{margin:4px 0}
+.lesson .lead{font-size:17px;color:var(--ink);border-left:4px solid var(--accent);padding-left:12px}
+.ex{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-family:var(--read);font-size:16px;line-height:1.7}
+.formula{background:var(--accent-soft);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-weight:600;font-variant-numeric:tabular-nums}
+.yes{color:var(--good);font-weight:700} .no{color:var(--bad);font-weight:700}
+.note{color:var(--muted);font-family:var(--body);font-size:14px}
+.tip{background:var(--good-soft);border-radius:8px;padding:10px 12px}
+.chips{font-weight:600;color:var(--accent)}
+table.lt{margin:0 0 12px} table.lt td{font-size:15px}
+.qc{border:1.5px dashed var(--line);border-radius:10px;padding:12px 14px;margin-top:18px}
+.qc h4{margin:0 0 8px;font-size:15px}
+details{border-top:1px solid var(--line);padding:8px 0}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 0;color:var(--good)}
+.lessonlist{display:grid;gap:8px}
+.litem{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);cursor:pointer;text-align:left;font:inherit;color:var(--ink);width:100%}
+.litem:hover{border-color:var(--accent)}
+.step{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.step .m{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+.day{display:grid;gap:4px}
+.dayhead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.dayhead input{width:22px;height:22px;accent-color:var(--good)}
+.day.done{opacity:.7}
+@media (max-width:480px){.step{grid-template-columns:44px 1fr}.step .act{grid-column:2}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">ACCUPLACER Practice Room<small id="who">Loading…</small></div>
+    <nav id="nav" aria-label="Sections">
+      <button data-v="home">Practice</button>
+      <button data-v="plan">Study plan</button>
+      <button data-v="lessons">Lessons</button>
+      <button data-v="progress">My progress</button>
+    </nav>
+  </div>
+</header>
+<main id="app"></main>
+
+<script src="config.js"></script>
+<script src="lessons.js"></script>
+<script>
+/* ---------------- Question bank (original practice items) ---------------- */
+const TOPICS = {
+  boundaries:"Sentence boundaries", punctuation:"Punctuation", agreement:"Agreement & pronouns",
+  tense_mod:"Tense, modifiers & parallelism", transitions:"Transitions", concision:"Concision & word choice",
+  organization:"Organization & relevance",
+  main_idea:"Main idea", detail:"Supporting detail", inference:"Inference", purpose:"Author's purpose",
+  vocab:"Vocabulary in context", structure:"Structure", paired:"Two passages",
+  percents:"Ratios & percents", equations:"Equations & inequalities", functions:"Functions & lines",
+  exponents:"Exponents & polynomials", stats:"Statistics & probability", geometry:"Geometry"
+};
+const TESTS = {writing:"Writing", reading:"Reading", math:"Math (QAS)"};
+
+const PASSAGES = {
+  trees:{title:"Passage 1", paras:[
+    "On a hot summer afternoon, the temperature on a city street lined with trees can be several degrees lower than on a nearby street with none. Trees cool the air in two ways. Their leaves block sunlight before it reaches pavement and buildings, which would otherwise absorb heat and release it for hours after sunset. Trees also release water vapor through their leaves, a process that draws heat from the surrounding air, much as sweat cools the skin.",
+    "Despite these benefits, trees are not spread evenly across most cities. Wealthier neighborhoods often have far more tree cover than lower-income ones, partly because new trees cost money to plant and maintain. As a result, the residents who can least afford air conditioning frequently live on the hottest blocks. Some cities have begun to respond by planting trees first in the neighborhoods with the least shade, treating tree cover less as decoration and more as a public health service."]},
+  workweek:{title:"Passages A and B", paras:[
+    "<b>Passage A.</b> Supporters of a four-day workweek argue that shorter weeks make employees more productive. In several trials, companies that cut a day without cutting pay reported that workers took fewer sick days and were less likely to quit. Rested employees, supporters say, focus better and waste less time during the hours they do work.",
+    "<b>Passage B.</b> Critics of the four-day week point out that the trials so far have involved mostly office jobs, where work can be squeezed into fewer hours. Hospitals, schools, and factories cannot simply close for a day, and hiring extra staff to cover the gap would raise costs. The idea may work for some businesses, critics argue, but it is not a model that fits every workplace."]},
+  piano:{title:"Passage 3", paras:[
+    "When Grandpa Ray retired from the railroad, everyone expected him to slow down. Instead, he bought a dented secondhand piano and set it in the corner of his kitchen. He had never played a note. Each morning, before the rest of the house was awake, I heard him pick out scales, one stubborn key at a time, stopping and starting again whenever he missed. My mother called it “Dad’s racket.”",
+    "By the end of that first winter, though, the racket had become a slow, careful version of a song he used to whistle at work. He played it for us at dinner without saying a word, and when he finished, nobody said anything either. My mother just reached over and squeezed his hand."]}
+};
+
+const NC = "NO CHANGE";
+const BANK = [
+/* WRITING */
+{id:"w1",test:"writing",topic:"boundaries",prompt:"Maria finished her shift at the hospital [[she drove straight to class]].",options:[NC,", she drove straight to class","; then she drove straight to class"," and, she drove straight to class"],a:2,explain:"The original is a run-on. A comma alone makes a comma splice. A semicolon correctly joins two complete sentences."},
+{id:"w2",test:"writing",topic:"boundaries",prompt:"[[Because the bus was late. We]] missed the first half of the movie.",options:[NC,"Because the bus was late, we","The bus was late, we","Because the bus was late; we"],a:1,explain:"“Because the bus was late” is a fragment on its own. Attach it to the main sentence with a comma."},
+{id:"w3",test:"writing",topic:"boundaries",prompt:"The experiment failed twice[[, however the team]] kept trying.",options:[NC,"; however, the team",", however, the team",", however; the team"],a:1,explain:"“However” is not a joining word like and/but/so. Between two complete sentences it needs a semicolon before it and a comma after it."},
+{id:"w4",test:"writing",topic:"boundaries",prompt:"Solar panels are becoming cheaper every year[[, this makes]] them popular with homeowners.",options:[NC,". This makes"," this makes",", it make"],a:1,explain:"Two complete sentences joined by only a comma is a comma splice. A period fixes it."},
+{id:"w5",test:"writing",topic:"punctuation",prompt:"Dr. Lee[[ who has taught chemistry for twenty years,]] will retire in June.",options:[NC,", who has taught chemistry for twenty years,",", who has taught chemistry for twenty years"," who has taught chemistry, for twenty years"],a:1,explain:"Extra information about a named person goes inside a matching pair of commas."},
+{id:"w6",test:"writing",topic:"punctuation",prompt:"The recipe calls for only three [[ingredients; flour,]] water, and salt.",options:[NC,"ingredients: flour,","ingredients, flour,","ingredients flour,"],a:1,explain:"A colon introduces a list after a complete sentence. A semicolon must join two complete sentences."},
+{id:"w7",test:"writing",topic:"punctuation",prompt:"All of the [[students']] projects will be displayed in the hallway next week.",options:[NC,"student's","students","students's"],a:0,explain:"Many students own the projects, so the apostrophe goes after the s: students'. The original is correct."},
+{id:"w8",test:"writing",topic:"punctuation",prompt:"The company announced that [[it's]] new headquarters will open in March.",options:[NC,"its","their","its'"],a:1,explain:"It's means “it is.” The possessive form is its. A company is singular, so not their."},
+{id:"w9",test:"writing",topic:"punctuation",prompt:"The students who arrived late to the [[exam, were]] not allowed extra time.",options:[NC,"exam were","exam; were","exam: were"],a:1,explain:"Never put a comma between a subject (the students who arrived late) and its verb (were)."},
+{id:"w10",test:"writing",topic:"agreement",prompt:"The box of old photographs [[are]] sitting in the attic.",options:[NC,"is","were","have been"],a:1,explain:"Cross out “of old photographs.” The subject is box, which is singular: the box is."},
+{id:"w11",test:"writing",topic:"agreement",prompt:"Everyone on the soccer team [[have]] a new uniform.",options:[NC,"has","are having","have had"],a:1,explain:"Everyone is singular, so it takes has."},
+{id:"w12",test:"writing",topic:"agreement",prompt:"The coach gave extra practice time to Jordan and [[I]].",options:[NC,"me","myself","mine"],a:1,explain:"Drop “Jordan and”: the coach gave time to me, not to I."},
+{id:"w13",test:"writing",topic:"tense_mod",prompt:"Last summer, Ana worked at a bakery, where she [[bakes]] bread every morning.",options:[NC,"baked","will bake","has baked"],a:1,explain:"The sentence is about last summer, so the verb stays in the past tense: baked."},
+{id:"w14",test:"writing",topic:"tense_mod",prompt:"[[Running to catch the train, Leo's backpack fell open.]]",options:[NC,"Running to catch the train, Leo felt his backpack fall open.","Leo's backpack, running to catch the train, fell open.","Running to catch the train, the backpack Leo carried fell open."],a:1,explain:"The person doing the running (Leo) must come right after the comma. A backpack can't run."},
+{id:"w15",test:"writing",topic:"tense_mod",prompt:"On weekends, Tasha enjoys hiking, reading mystery novels, and [[to cook]] for her family.",options:[NC,"cooking","she cooks","cooked"],a:1,explain:"Items in a list must match: hiking, reading, cooking."},
+{id:"w16",test:"writing",topic:"transitions",prompt:"Electric cars produce no tailpipe emissions. [[For example,]] they can still cause pollution if their electricity comes from coal plants.",options:[NC,"However,","Therefore,","In addition,"],a:1,explain:"The second sentence contrasts with the first (no emissions vs. still cause pollution), so use a contrast word."},
+{id:"w17",test:"writing",topic:"transitions",prompt:"The bridge was closed for repairs. [[Nevertheless,]] drivers had to take a 20-minute detour.",options:[NC,"As a result,","For instance,","Similarly,"],a:1,explain:"The detour is caused by the closing, so use a cause-and-effect word."},
+{id:"w18",test:"writing",topic:"concision",prompt:"The reason the meeting was canceled [[is because the manager was sick]].",options:[NC,"is that the manager was sick","is because of the fact that the manager was sick","is due to the reason that the manager was sick"],a:1,explain:"“The reason… is because” repeats itself. “The reason… is that” is correct and concise."},
+{id:"w19",test:"writing",topic:"concision",prompt:"The committee will [[meet together at 3 p.m. in the afternoon]] to vote.",options:[NC,"meet at 3 p.m.","meet together at 3 p.m.","meet at 3 p.m. in the afternoon together"],a:1,explain:"“P.m.” already means afternoon, and meeting is already together. Shortest correct answer wins."},
+{id:"w20",test:"writing",topic:"concision",prompt:"In a formal research essay: The study's results were [[super surprising]] to the researchers.",options:[NC,"quite unexpected","a total shock","kinda weird"],a:1,explain:"A formal essay needs formal wording. The other choices are slang."},
+{id:"w21",test:"writing",topic:"organization",prompt:"Community gardens give neighbors a place to grow fresh vegetables. They also bring people together, since gardeners often share tools and advice. [[The first gardens were planted thousands of years ago in ancient Mesopotamia.]] Many cities now offer free plots to encourage these benefits.<br><br>The writer is considering deleting the underlined sentence. Should it be kept or deleted?",options:["Kept, because it gives history that readers need","Kept, because it explains why cities offer free plots","Deleted, because it shifts away from the paragraph's focus on the benefits of community gardens","Deleted, because it contradicts an earlier claim"],a:2,explain:"The paragraph is about benefits. Ancient history is off-topic, even if it is interesting."},
+/* READING */
+{id:"r1",test:"reading",topic:"main_idea",passage:"trees",prompt:"Which choice best states the main idea of the passage?",options:["Trees cool cities, but their uneven spread leaves some residents hotter, a problem some cities are starting to address.","Air conditioning is too expensive for most city residents.","Trees release water vapor through their leaves.","Wealthy neighborhoods should pay for trees in poorer ones."],a:0,explain:"Only the first choice covers both paragraphs. B and C are details; D is never stated."},
+{id:"r2",test:"reading",topic:"detail",passage:"trees",prompt:"According to the passage, how does pavement make a street hotter?",options:["It absorbs heat and releases it for hours after sunset.","It releases water vapor into the air.","It blocks sunlight from reaching buildings.","It reflects heat back into the sky."],a:0,explain:"Paragraph 1 says pavement and buildings absorb heat and release it for hours after sunset."},
+{id:"r3",test:"reading",topic:"purpose",passage:"trees",prompt:"Why does the author compare trees to sweat cooling the skin?",options:["To explain a process by comparing it to something familiar","To argue that trees are similar to people","To show that trees need a lot of water","To criticize the use of air conditioning"],a:0,explain:"The comparison helps readers understand how releasing water vapor cools the air."},
+{id:"r4",test:"reading",topic:"inference",passage:"trees",prompt:"The passage suggests that cities planting trees first in the least-shaded neighborhoods believe that",options:["shade can help protect residents' health.","trees are mainly decorative.","air conditioning should be limited.","wealthy neighborhoods have too many trees."],a:0,explain:"The last sentence says those cities treat trees “as a public health service.”"},
+{id:"r5",test:"reading",topic:"vocab",passage:"trees",prompt:"As used in paragraph 2, “maintain” most nearly means",options:["care for","claim","continue","defend in an argument"],a:0,explain:"New trees cost money to plant and to care for. “Claim” is another meaning of maintain, but not here."},
+{id:"r6",test:"reading",topic:"purpose",passage:"workweek",prompt:"The main purpose of Passage A is to",options:["present the case made by supporters of a four-day week.","explain how the trials were designed.","argue that sick days are a major problem.","compare office jobs with factory jobs."],a:0,explain:"Passage A reports what supporters argue and the results they point to."},
+{id:"r7",test:"reading",topic:"paired",passage:"workweek",prompt:"Which choice best describes how Passage B relates to Passage A?",options:["Passage B questions whether the benefits described in Passage A apply to every kind of job.","Passage B fully agrees with Passage A.","Passage B shows that four-day weeks lower productivity.","Passage B describes the history of the workweek."],a:0,explain:"Passage B doesn't deny the benefits; it says the trials mostly involved office jobs."},
+{id:"r8",test:"reading",topic:"detail",passage:"workweek",prompt:"According to Passage B, why would a four-day week be hard for hospitals?",options:["They cannot close for a day, and covering the gap would raise costs.","Their workers take too many sick days.","Office workers would complain.","Trials showed lower productivity in hospitals."],a:0,explain:"Passage B names hospitals among workplaces that can't close for a day, and says extra staff would raise costs."},
+{id:"r9",test:"reading",topic:"inference",passage:"workweek",prompt:"The author of Passage B would most likely agree that",options:["a four-day week might work at some businesses but not at others.","no business should try a four-day week.","only hospitals should try a four-day week.","trials prove that a four-day week raises costs everywhere."],a:0,explain:"Passage B's last sentence: it may work for some businesses but doesn't fit every workplace."},
+{id:"r10",test:"reading",topic:"paired",passage:"workweek",prompt:"Which statement from Passage A is presented as the supporters' opinion rather than a reported trial result?",options:["Rested employees focus better and waste less time.","Workers took fewer sick days.","Workers were less likely to quit.","Companies cut a day without cutting pay."],a:0,explain:"“Supporters say” marks it as their view. The others are reported from the trials."},
+{id:"r11",test:"reading",topic:"inference",passage:"piano",prompt:"Grandpa Ray is best described as",options:["determined","lazy","naturally talented","impatient with his family"],a:0,explain:"He practices every morning, starting again after each mistake, and improves over a whole winter."},
+{id:"r12",test:"reading",topic:"vocab",passage:"piano",prompt:"The phrase “one stubborn key at a time” mainly suggests that his playing was",options:["slow and difficult, but he kept at it","on a piano that was broken","done without any lessons","disliked by the narrator"],a:0,explain:"Stubborn describes the struggle with each note; the rest of the sentence shows him starting again whenever he missed."},
+{id:"r13",test:"reading",topic:"inference",passage:"piano",prompt:"The mother's reaction at dinner suggests that she",options:["was moved by his progress.","still thought the music was noise.","wanted him to stop playing.","was surprised that he could whistle."],a:0,explain:"She squeezes his hand in silence after he plays the song, a sign of emotion, not annoyance."},
+{id:"r14",test:"reading",topic:"structure",passage:"piano",prompt:"The passage is mainly organized",options:["in time order, from his retirement to the end of the first winter","as a comparison of two characters","as a problem followed by several solutions","as an argument supported by evidence"],a:0,explain:"It moves from retirement, to daily practice, to the end of the first winter."},
+{id:"r15",test:"reading",topic:"purpose",passage:"piano",prompt:"Why does the narrator mention that “nobody said anything either”?",options:["To show that the family was too moved to speak","To show that the family was bored","To show that the family did not hear the song","To show that the family disagreed about the song"],a:0,explain:"The silence is followed by the mother squeezing his hand, which shows emotion."},
+/* MATH */
+{id:"m1",test:"math",topic:"percents",prompt:"What is 35% of 60?",options:["18","21","24","25"],a:1,explain:"0.35 × 60 = 21."},
+{id:"m2",test:"math",topic:"percents",prompt:"A jacket costs $80 and is on sale for 25% off. What is the sale price?",options:["$20","$55","$60","$65"],a:2,explain:"25% off means you pay 75%: 0.75 × 80 = $60. ($20 is the discount, not the price.)"},
+{id:"m3",test:"math",topic:"percents",prompt:"A price rises from $40 to $50. What is the percent increase?",options:["10%","20%","25%","50%"],a:2,explain:"(new − old) ÷ old = (50 − 40) ÷ 40 = 0.25 = 25%. Divide by the OLD value."},
+{id:"m4",test:"math",topic:"percents",prompt:"A recipe uses 3 cups of flour for 4 servings. How many cups are needed for 10 servings?",options:["6","7","7.5","8"],a:2,explain:"3/4 = x/10 → 4x = 30 → x = 7.5."},
+{id:"m5",test:"math",topic:"percents",prompt:"A car travels 180 miles in 3 hours. At the same rate, how far does it travel in 5 hours?",options:["250 miles","280 miles","300 miles","360 miles"],a:2,explain:"Rate = 180 ÷ 3 = 60 mph. 60 × 5 = 300 miles."},
+{id:"m6",test:"math",topic:"equations",prompt:"Solve for x: 3x − 7 = 11",options:["4/3","6","12","18"],a:1,explain:"Add 7: 3x = 18. Divide by 3: x = 6."},
+{id:"m7",test:"math",topic:"equations",prompt:"Solve: −2x + 5 > 13",options:["x > −4","x < −4","x > 4","x < 4"],a:1,explain:"Subtract 5: −2x > 8. Divide by −2 and FLIP the sign: x < −4."},
+{id:"m8",test:"math",topic:"equations",prompt:"A phone plan costs $25 per month plus a $40 activation fee. Which equation gives the total cost C after m months?",options:["C = 40m + 25","C = 25m + 40","C = 65m","C = 25(m + 40)"],a:1,explain:"The monthly rate multiplies m; the one-time fee is added once."},
+{id:"m9",test:"math",topic:"equations",prompt:"If x + y = 10 and x − y = 4, what is the value of x?",options:["3","6","7","14"],a:2,explain:"Add the equations: 2x = 14, so x = 7."},
+{id:"m10",test:"math",topic:"functions",prompt:"What is the slope of the line through (2, 3) and (6, 11)?",options:["1/2","2","4","8"],a:1,explain:"(11 − 3) ÷ (6 − 2) = 8 ÷ 4 = 2."},
+{id:"m11",test:"math",topic:"functions",prompt:"If f(x) = x² − 3x, what is f(4)?",options:["−4","4","7","28"],a:1,explain:"f(4) = 16 − 12 = 4."},
+{id:"m12",test:"math",topic:"functions",prompt:"Where does the line y = −3x + 5 cross the y-axis?",options:["(0, −3)","(0, 3)","(0, 5)","(5, 0)"],a:2,explain:"In y = mx + b, b is the y-intercept. Here b = 5, so the point is (0, 5)."},
+{id:"m13",test:"math",topic:"exponents",prompt:"Simplify: x⁵ · x³",options:["x¹⁵","x⁸","x²","2x⁸"],a:1,explain:"Multiplying same bases: add exponents. 5 + 3 = 8."},
+{id:"m14",test:"math",topic:"exponents",prompt:"Simplify: (2x³)²",options:["2x⁶","4x⁵","4x⁶","2x⁹"],a:2,explain:"Square both parts: 2² = 4 and (x³)² = x⁶."},
+{id:"m15",test:"math",topic:"exponents",prompt:"Expand: (x + 4)(x − 3)",options:["x² + x − 12","x² − x − 12","x² + 7x − 12","x² − 12"],a:0,explain:"FOIL: x² − 3x + 4x − 12 = x² + x − 12."},
+{id:"m16",test:"math",topic:"exponents",prompt:"Factor: x² − 9x + 20",options:["(x − 4)(x − 5)","(x + 4)(x + 5)","(x − 2)(x − 10)","(x − 10)(x + 2)"],a:0,explain:"Find two numbers that multiply to 20 and add to −9: −4 and −5."},
+{id:"m17",test:"math",topic:"stats",prompt:"What is the mean of 4, 8, 10, 12, 16?",options:["8","10","12","50"],a:1,explain:"Sum = 50; 50 ÷ 5 = 10."},
+{id:"m18",test:"math",topic:"stats",prompt:"What is the median of 3, 9, 4, 12, 7, 15?",options:["7","8","8.33","9"],a:1,explain:"Sort: 3, 4, 7, 9, 12, 15. Average the middle two: (7 + 9) ÷ 2 = 8. (8.33 is the mean.)"},
+{id:"m19",test:"math",topic:"stats",prompt:"A bag holds 5 red, 3 blue, and 2 green marbles. If one is picked at random, what is the probability it is blue?",options:["3/10","3/7","1/3","1/5"],a:0,explain:"3 blue out of 10 total = 3/10."},
+{id:"m20",test:"math",topic:"stats",prompt:"Test scores: 30, 70, 72, 75, 78. If the score of 30 is removed, what happens?",options:["The mean rises a lot; the median rises only a little.","The mean falls; the median rises.","The median rises more than the mean.","Neither the mean nor the median changes."],a:0,explain:"Mean goes from 65 to 73.75. Median goes from 72 to 73.5. Outliers pull the mean much more than the median."},
+{id:"m21",test:"math",topic:"geometry",prompt:"A right triangle has legs of 6 and 8. How long is the hypotenuse?",options:["10","12","14","100"],a:0,explain:"6² + 8² = 36 + 64 = 100, and √100 = 10."},
+{id:"m22",test:"math",topic:"geometry",prompt:"A rectangle has an area of 48 and a length of 8. What is its perimeter?",options:["14","24","28","40"],a:2,explain:"Width = 48 ÷ 8 = 6. Perimeter = 2(8 + 6) = 28."},
+{id:"m23",test:"math",topic:"geometry",prompt:"What is the area of a circle with radius 5?",options:["5π","10π","25π","100π"],a:2,explain:"Area = πr² = π × 25 = 25π. (10π is the circumference.)"}
+];
+const BYID = Object.fromEntries(BANK.map(q=>[q.id,q]));
+
+
+/* ---------------- State ---------------- */
+const S = {db:null,user:null,uid:null,owner:false,me:null,view:"home",run:null,last:null,students:[],pick:null,downloads:null,status:"loading"};
+const $app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const fmtUL = s => s.replace(/\[\[(.+?)\]\]/g,'<u class="ul">$1</u>');
+const pct = (c,t)=> t? Math.round(100*c/t):0;
+const mins = s => s<60? s+" sec" : Math.round(s/60)+" min";
+const dt = iso => new Date(iso).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+function blankMe(){return {name:"",plan:{},lessons:{},attempts:[],createdAt:new Date().toISOString()};}
+const LBYID = Object.fromEntries((window.LESSONS||[]).map(l=>[l.id,l]));
+const tlabel = a => a.topics&&a.topics.length ? a.topics.map(t=>TOPICS[t]||t).join(" + ") : (a.topic? (TOPICS[a.topic]||a.topic) : "");
+function lessonForTopic(t){ return (window.LESSONS||[]).find(l=>l.id!=="reading_method" && l.topics.includes(t)); }
+function weakTopics(me,test){ const ans=(me.attempts||[]).filter(a=>test==="all"||a.test===test).flatMap(a=>a.answers||[]);
+  return topicRows(ans).filter(r=>r.t>=1); }
+
+/* ---------------- Persistence: this device + parent's Google Sheet ---------------- */
+const KEY="accuplacer-practice-v1", QKEY="accuplacer-outbox-v1";
+const SHEET_URL=(window.APP_CONFIG&&window.APP_CONFIG.sheetUrl||"").trim();
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+function saveMe(){ S.me.updatedAt=new Date().toISOString(); if(!lsSet(KEY,S.me)){S.saveError="storage";} return Promise.resolve(true); }
+function plainQ(q){return q.prompt.replace(/\[\[(.+?)\]\]/g,"[$1]").replace(/<br\s*\/?>/g," ").replace(/<[^>]+>/g,"");}
+function queue(msg){ const q=lsGet(QKEY,[]); q.push(msg); lsSet(QKEY,q); flush(); }
+let flushing=false;
+async function flush(){
+  if(!SHEET_URL||flushing) return; flushing=true;
+  let q=lsGet(QKEY,[]);
+  while(q.length){
+    try{ await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(q[0])}); }
+    catch(e){ break; }
+    q.shift(); lsSet(QKEY,q);
+  }
+  flushing=false; S.pending=q.length; updateWho();
+}
+function sendAttempt(a){
+  queue({type:"attempt",student:S.me.name,attempt:{id:a.id,finishedAt:a.finishedAt,test:TESTS[a.test],type:a.mode==="full"?"Full test":"Drill",skills:tlabel(a)||"All",
+    correct:a.correct,total:a.total,pct:a.pct,minutes:Math.round(a.secs/6)/10,
+    answers:a.answers.map(x=>{const Q=BYID[x.q];return {q:x.q,skill:TOPICS[x.topic]||x.topic,question:plainQ(Q),chosen:Q.options[x.chosen],answer:Q.options[Q.a],right:x.right,secs:x.secs};})}});
+}
+function sendActivity(action,detail){ queue({type:"activity",student:S.me.name,action,detail}); }
+function updateWho(){
+  const who=document.getElementById("who"); if(!who) return;
+  who.textContent = !SHEET_URL ? "Saving on this device only (no Google Sheet set up)" :
+    (S.pending? S.pending+" result(s) waiting to send. Connect to the internet." : (S.me&&S.me.name? S.me.name+" · results go to your parent's sheet":"Results are sent to your parent"));
+}
+function init(){
+  S.me=lsGet(KEY,null)||blankMe(); S.me.attempts=S.me.attempts||[]; S.me.plan=S.me.plan||{}; S.me.lessons=S.me.lessons||{};
+  S.status="ready"; S.pending=lsGet(QKEY,[]).length; render(); flush();
+  window.addEventListener("online",flush);
+}
+
+/* ---------------- Navigation ---------------- */
+document.getElementById("nav").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-v]"); if(!b) return;
+  if(S.run && !confirmLeave()) return;
+  S.run=null; S.view=b.dataset.v; render(); window.scrollTo(0,0);
+});
+let leaveArmed=false;
+function confirmLeave(){ if(leaveArmed){leaveArmed=false;return true;} leaveArmed=true;
+  const n=document.getElementById("leaveNote"); if(n){n.hidden=false;} setTimeout(()=>leaveArmed=false,4000); return false; }
+
+function render(){
+  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current", (b.dataset.v===S.view || (S.view==="lesson"&&b.dataset.v==="lessons")) && !S.run ? "page":"false"));
+  updateWho();
+  if(S.run) return renderRun();
+  if(S.status==="loading"){ $app.innerHTML='<div class="card"><p class="muted">Loading your saved work…</p></div>'; return; }
+  if(S.me && !S.me.name) return renderName();
+  ({home:renderHome,plan:renderPlan,lessons:renderLessons,lesson:renderLesson,progress:renderProgress,results:renderResults}[S.view]||renderHome)();
+}
+
+function renderName(){
+  $app.innerHTML=`<section class="card"><h1>Welcome</h1><p class="muted">Enter your first name. It labels your results in your parent\'s sheet.</p>
+  <form id="nf" class="row"><label for="nm" class="muted">First name</label><input id="nm" type="text" autocomplete="given-name" required maxlength="40"><button class="btn">Start</button></form></section>`;
+  document.getElementById("nf").addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("nm").value.trim(); if(!v) return; S.me.name=v; saveMe(); sendActivity("Started using the app",""); render();});
+}
+
+/* ---------------- Home ---------------- */
+function bestFor(test){ const a=(S.me?.attempts||[]).filter(x=>x.test===test&&x.mode==="full"); return a.length? Math.max(...a.map(x=>x.pct)):null; }
+function renderHome(){
+  const cards = Object.keys(TESTS).map(t=>{
+    const qs=BANK.filter(q=>q.test===t); const tops=[...new Set(qs.map(q=>q.topic))];
+    const best=bestFor(t);
+    return `<div class="card"><div class="row" style="justify-content:space-between"><h2>${TESTS[t]}</h2>${best!=null?`<span class="pill ${best>=90?"good":""}">Best ${best}%</span>`:""}</div>
+    <p class="muted">${qs.length} questions · ${tops.length} skill areas</p>
+    <button class="btn" data-full="${t}">Take full practice test</button>
+    <div class="row"><label class="muted" for="tp-${t}">Or drill one skill</label>
+    <select id="tp-${t}">${tops.map(k=>`<option value="${k}">${TOPICS[k]} (${qs.filter(q=>q.topic===k).length})</option>`).join("")}</select>
+    <button class="btn ghost" data-drill="${t}">Start drill</button></div></div>`;}).join("");
+  $app.innerHTML = `${!SHEET_URL?`<div class="notice">Results are saved on this device only. To send them to a Google Sheet, add the sheet's web app address to config.js (see README).</div>`:""}
+  ${S.saveError?`<div class="notice">This browser blocked saving (private mode?). Use a normal browser window so your progress is kept.</div>`:""}
+  <section class="card"><h1>Practice for the retest</h1>
+  <p class="muted">Goal: 90% or better on every practice test. Like the real ACCUPLACER, you can't go back to change an answer, so check each one before moving on. These are practice percentages, not ACCUPLACER scores.</p></section>
+  <div class="grid3">${cards}</div>`;
+  $app.querySelectorAll("[data-full]").forEach(b=>b.onclick=()=>startRun(b.dataset.full,"full"));
+  $app.querySelectorAll("[data-drill]").forEach(b=>b.onclick=()=>startRun(b.dataset.drill,"drill",[document.getElementById("tp-"+b.dataset.drill).value]));
+}
+
+/* ---------------- Test runner ---------------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startRun(test,mode,topics){
+  topics=topics||[];
+  let qs=BANK.filter(q=>q.test===test&&(mode==="full"||topics.includes(q.topic)));
+  if(test!=="reading") qs=shuffle(qs);
+  const items=qs.map(q=>({id:q.id, order: test==="writing"? q.options.map((_,i)=>i) : shuffle(q.options.map((_,i)=>i))}));
+  S.run={test,mode,topics,items,i:0,answers:[],choice:null,started:Date.now(),qStart:Date.now()};
+  render(); window.scrollTo(0,0);
+}
+function renderRun(){
+  const R=S.run, it=R.items[R.i], q=BYID[it.id], P=q.passage?PASSAGES[q.passage]:null;
+  const letters="ABCD";
+  $app.innerHTML=`<section class="card"><div class="row" style="justify-content:space-between"><h2>${TESTS[R.test]}${R.mode==="drill"?" · "+tlabel(R):""}</h2><span class="muted">Question ${R.i+1} of ${R.items.length}</span></div>
+  <div class="progress" aria-hidden="true"><span style="width:${pct(R.i,R.items.length)}%"></span></div>
+  <p id="leaveNote" class="notice" hidden>Leaving now discards this test. Tap the tab again to leave.</p></section>
+  <div class="testwrap ${P?"has-passage":""}">
+   ${P?`<section class="card passage" aria-label="${esc(P.title)}"><h3>${P.title}</h3>${P.paras.map(p=>`<p>${p}</p>`).join("")}</section>`:""}
+   <section class="card"><div class="prompt">${fmtUL(q.prompt)}</div>
+   ${R.test==="writing"&&q.prompt.includes("[[")?'<p class="muted" style="font-size:14px">Choose the best version of the highlighted part.</p>':""}
+   <div class="opts" role="group" aria-label="Answer choices">${it.order.map((oi,pos)=>`<button class="opt" id="o${pos}" data-oi="${oi}" aria-pressed="${R.choice===oi}"><span class="k">${letters[pos]}</span><span>${esc(q.options[oi])}</span></button>`).join("")}</div>
+   <div class="row" style="justify-content:flex-end"><button class="btn" id="next" ${R.choice==null?"disabled":""}>${R.i+1===R.items.length?"Finish test":"Submit answer"}</button></div>
+   </section></div>`;
+  $app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{R.choice=+b.dataset.oi; $app.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",x===b)); document.getElementById("next").disabled=false;});
+  document.getElementById("next").onclick=()=>{
+    if(R.choice==null) return;
+    const now=Date.now();
+    R.answers.push({q:q.id,topic:q.topic,chosen:R.choice,right:R.choice===q.a,secs:Math.round((now-R.qStart)/1000)});
+    R.choice=null; R.qStart=now; R.i++;
+    if(R.i>=R.items.length) return finishRun();
+    renderRun(); window.scrollTo(0,0);
+  };
+}
+async function finishRun(){
+  const R=S.run; const c=R.answers.filter(a=>a.right).length;
+  const att={id:"a"+Date.now().toString(36),test:R.test,mode:R.mode,topics:R.topics,startedAt:new Date(R.started).toISOString(),finishedAt:new Date().toISOString(),
+    secs:Math.round((Date.now()-R.started)/1000),correct:c,total:R.answers.length,pct:pct(c,R.answers.length),answers:R.answers};
+  S.me.attempts=(S.me.attempts||[]).concat([att]); S.last=att; S.run=null; S.view="results"; S.saveError=null;
+  render(); window.scrollTo(0,0);
+  await saveMe(); sendAttempt(att);
+}
+
+/* ---------------- Results ---------------- */
+function topicRows(answers){
+  const m={}; answers.forEach(a=>{(m[a.topic]=m[a.topic]||{c:0,t:0}); m[a.topic].t++; if(a.right)m[a.topic].c++;});
+  return Object.entries(m).map(([k,v])=>({k,...v,p:pct(v.c,v.t)})).sort((a,b)=>a.p-b.p);
+}
+function topicBars(rows){
+  return rows.map(r=>`<div class="tbar"><span>${TOPICS[r.k]||r.k}</span><div class="track"><div class="fill" style="width:${r.p}%;background:${r.p>=90?"var(--good)":r.p>=70?"var(--accent)":"var(--bad)"}"></div></div><span style="text-align:right;font-variant-numeric:tabular-nums">${r.p}%</span></div>`).join("");
+}
+function reviewList(att){
+  const L="ABCD";
+  return att.answers.map((a,n)=>{const q=BYID[a.q]; if(!q) return "";
+    return `<div class="review"><div class="row"><span class="pill ${a.right?"good":"bad"}">${a.right?"Correct":"Missed"}</span><span class="muted" style="font-size:13px">${n+1}. ${TOPICS[q.topic]}</span></div>
+    ${q.passage?`<p class="muted" style="font-size:13px">${PASSAGES[q.passage].title}</p>`:""}
+    <div class="prompt" style="font-size:16px">${fmtUL(q.prompt)}</div>
+    ${!a.right?`<p>Chose: <b>${esc(q.options[a.chosen])}</b></p>`:""}
+    <p>Answer: <b>${esc(q.options[q.a])}</b></p><p class="muted">${esc(q.explain)}</p></div>`;}).join("");
+}
+function renderResults(){
+  const a=S.last; if(!a){S.view="home";return render();}
+  $app.innerHTML=`<section class="card"><h1>${TESTS[a.test]}${a.mode==="drill"?" · "+tlabel(a):""}: results</h1>
+   <div class="row" style="gap:28px"><div><div class="big">${a.pct}%</div><p class="muted">${a.correct} of ${a.total} correct</p></div><div><div class="big">${mins(a.secs)}</div><p class="muted">total time</p></div></div>
+   <p class="muted">${a.pct>=90?"Excellent. Keep this level on the full tests.":a.pct>=75?"Good progress. Study the missed questions below and add them to your error log.":"Review the rules for the skills marked red in your study notes, then try a drill on that skill."}</p>
+   <div class="row"><button class="btn" id="again">Back to practice</button><button class="btn ghost" id="toProg">See my progress</button></div></section>
+   <section class="card"><h2>By skill</h2>${topicBars(topicRows(a.answers))}${weakLinks(topicRows(a.answers).filter(r=>r.p<100))}</section>
+   <section class="card"><h2>Review every question</h2>${reviewList(a)}</section>`;
+  bindLessonLinks();
+  document.getElementById("again").onclick=()=>{S.view="home";render();window.scrollTo(0,0);};
+  document.getElementById("toProg").onclick=()=>{S.view="progress";render();window.scrollTo(0,0);};
+}
+
+/* ---------------- Progress (shared by student + parent) ---------------- */
+function trendSVG(attempts){
+  const W=560,H=180,pl=34,pr=12,pt=12,pb=26; const cols={writing:"var(--accent)",reading:"var(--good)",math:"var(--warn)"};
+  const full=attempts.filter(a=>a.mode==="full"); if(!full.length) return '<p class="muted">Take a full practice test to start the chart.</p>';
+  const n=full.length, x=i=> pl + (n===1? (W-pl-pr)/2 : i*(W-pl-pr)/(n-1)), y=p=> pt+(100-p)*(H-pt-pb)/100;
+  let g=[0,25,50,75,100].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`).join("");
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(90)}" y2="${y(90)}" stroke="var(--good)" stroke-dasharray="4 4"/><text x="${W-pr}" y="${y(90)-4}" text-anchor="end">goal 90%</text>`;
+  Object.keys(cols).forEach(t=>{const pts=full.map((a,i)=>({a,i})).filter(o=>o.a.test===t); if(!pts.length) return;
+    g+=`<polyline fill="none" stroke="${cols[t]}" stroke-width="2.5" points="${pts.map(o=>x(o.i)+","+y(o.a.pct)).join(" ")}"/>`;
+    g+=pts.map((o,k)=>`<circle cx="${x(o.i)}" cy="${y(o.a.pct)}" r="${k===pts.length-1?5:3.5}" fill="${cols[t]}"><title>${TESTS[t]} ${o.a.pct}%</title></circle>`).join("");});
+  const legend=Object.keys(cols).map(t=>`<span class="row" style="gap:6px;font-size:13px"><span style="width:12px;height:3px;background:${cols[t]};display:inline-block"></span>${TESTS[t]}</span>`).join("");
+  return `<div class="tablewrap"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Full practice test scores over time">${g}</svg></div><div class="row">${legend}</div>`;
+}
+function progressBody(me, forParent){
+  const at=me.attempts||[]; const all=at.flatMap(a=>a.answers||[]);
+  const done=Object.values(me.plan||{}).filter(Boolean).length;
+  const summary=Object.keys(TESTS).map(t=>{const f=at.filter(a=>a.test===t&&a.mode==="full"); const last=f[f.length-1];
+    return `<div class="card" style="padding:14px"><p class="muted">${TESTS[t]}</p><div class="big">${last?last.pct+"%":"—"}</div><p class="muted" style="font-size:13px">${f.length?`latest of ${f.length} full test${f.length>1?"s":""}`:"no full test yet"}</p></div>`;}).join("");
+  const rows=at.slice().reverse().map(a=>`<tr><td>${dt(a.finishedAt)}</td><td>${TESTS[a.test]}</td><td>${a.mode==="full"?"Full test":"Drill: "+tlabel(a)}</td><td>${a.correct}/${a.total}</td><td><span class="pill ${a.pct>=90?"good":a.pct<70?"bad":""}">${a.pct}%</span></td><td>${mins(a.secs)}</td>${forParent?`<td><button class="btn ghost" style="padding:4px 10px" data-att="${a.id}">Answers</button></td>`:""}</tr>`).join("");
+  return `<div class="grid3">${summary}<div class="card" style="padding:14px"><p class="muted">Study plan</p><div class="big">${done}/14</div><p class="muted" style="font-size:13px">days checked off</p></div><div class="card" style="padding:14px"><p class="muted">Lessons</p><div class="big">${Object.keys(me.lessons||{}).length}/${(window.LESSONS||[]).length}</div><p class="muted" style="font-size:13px">marked as studied</p></div></div>
+  <section class="card"><h2>Full test scores over time</h2>${trendSVG(at)}</section>
+  <section class="card"><h2>Skills, weakest first</h2><p class="muted">All answers from every test and drill.</p>${all.length?topicBars(topicRows(all)):'<p class="muted">No answers yet.</p>'}</section>
+  <section class="card"><h2>Every attempt</h2>${at.length?`<div class="tablewrap"><table><thead><tr><th>When</th><th>Test</th><th>Type</th><th>Correct</th><th>Score</th><th>Time</th>${forParent?"<th></th>":""}</tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="muted">No attempts yet.</p>'}</section>`;
+}
+function renderProgress(){
+  $app.innerHTML=`<section class="card"><h1>My progress</h1><p class="muted">Aim for 90% or better on each full practice test before test day.</p><div class="row"><button class="btn ghost" id="dl">Download my results (CSV)</button></div></section>${progressBody(S.me||blankMe(),false)}`;
+  document.getElementById("dl").onclick=()=>{const blob=new Blob([toCSV([S.me])],{type:"text/csv"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="accuplacer-"+(S.me.name||"results").toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+new Date().toISOString().slice(0,10)+".csv"; document.body.appendChild(a); a.click(); a.remove();};
+}
+
+/* ---------------- Lessons ---------------- */
+function openLesson(id){ S.lessonId=id; S.view="lesson"; render(); window.scrollTo(0,0); }
+function bindLessonLinks(root){ (root||$app).querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>openLesson(b.dataset.lesson)); }
+function weakLinks(rows){
+  const ls=[...new Map(rows.map(r=>lessonForTopic(r.k)).filter(Boolean).map(l=>[l.id,l])).values()];
+  if(!ls.length) return "";
+  return `<p class="muted" style="margin-top:6px">Study these lessons for the skills you missed:</p><div class="row">${ls.map(l=>`<button class="btn ghost" data-lesson="${l.id}">${esc(l.title)}</button>`).join("")}</div>`;
+}
+function renderLessons(){
+  const groups=[["all","Start here"],["writing","Writing"],["reading","Reading"],["math","Math (QAS)"]];
+  const L=window.LESSONS||[]; const st=S.me.lessons||{};
+  const total=L.reduce((s,l)=>s+l.mins,0);
+  $app.innerHTML=`<section class="card"><h1>Lessons</h1><p class="muted">${L.length} lessons, about ${Math.round(total/6)/10} hours in all. Each has the rules, worked examples, common traps, and a quick check. The study plan tells you which lesson to read each day.</p></section>
+  ${groups.map(([g,name])=>{const ls=L.filter(l=>l.test===g); if(!ls.length) return "";
+    return `<section class="card"><h2>${name}</h2><div class="lessonlist">${ls.map(l=>`<button class="litem" data-lesson="${l.id}"><span><b>${esc(l.title)}</b><br><span class="muted" style="font-size:13px">about ${l.mins} min</span></span>${st[l.id]?'<span class="pill good">Studied</span>':'<span class="pill">Not yet</span>'}</button>`).join("")}</div></section>`;}).join("")}`;
+  bindLessonLinks();
+}
+function renderLesson(){
+  const l=LBYID[S.lessonId]; if(!l){S.view="lessons";return render();}
+  const L=window.LESSONS, i=L.indexOf(l), nx=L[i+1];
+  const studied=!!(S.me.lessons||{})[l.id];
+  const drillTest = l.test==="all"? null : l.test;
+  $app.innerHTML=`<section class="card"><div class="row" style="justify-content:space-between"><button class="btn ghost" id="back" style="padding:6px 12px">All lessons</button><span class="muted">${l.test==="all"?"Start here":TESTS[l.test]} · about ${l.mins} min</span></div>
+   <h1>${esc(l.title)}</h1><article class="lesson">${l.html}</article>
+   <div class="row" style="margin-top:8px">
+    <button class="btn ${studied?"ghost":""}" id="mark">${studied?"Studied ✓ (tap to undo)":"Mark as studied"}</button>
+    ${drillTest&&l.topics.length?`<button class="btn ghost" id="drill">Practice this skill now</button>`:""}
+    ${nx?`<button class="btn ghost" data-lesson="${nx.id}">Next lesson</button>`:""}
+   </div></section>`;
+  document.getElementById("back").onclick=()=>{S.view="lessons";render();window.scrollTo(0,0);};
+  document.getElementById("mark").onclick=()=>{const m=Object.assign({},S.me.lessons); if(m[l.id]) delete m[l.id]; else m[l.id]=new Date().toISOString(); S.me.lessons=m; saveMe(); sendActivity(m[l.id]?"Lesson studied":"Lesson unmarked", l.title); renderLesson();};
+  const d=document.getElementById("drill"); if(d) d.onclick=()=>startRun(drillTest,"drill",l.id==="reading_method"?["main_idea","detail","inference"]:l.topics);
+  bindLessonLinks();
+}
+
+/* ---------------- Study plan ---------------- */
+const OFFICIAL="https://accuplacer.collegeboard.org/students/prepare-for-accuplacer/practice";
+function dayDate(i){ if(!S.me.planStart) return ""; const d=new Date(S.me.planStart+"T12:00:00"); d.setDate(d.getDate()+i); return d.toLocaleDateString([], {weekday:"short",month:"short",day:"numeric"}); }
+function stepHTML(s,di,si){
+  let label="", act="";
+  if(s.k==="lesson"){const l=LBYID[s.id]; label=s.label||("Lesson: "+l.title); act=`<button class="btn ghost" style="padding:6px 12px" data-lesson="${s.id}">${(S.me.lessons||{})[s.id]?"Reread":"Read"}</button>`;}
+  else if(s.k==="drill"){label="Drill in this app: "+s.topics.map(t=>TOPICS[t]).join(" + "); act=`<button class="btn ghost" style="padding:6px 12px" data-step="${di}-${si}">Start</button>`;}
+  else if(s.k==="test"){label="Full "+TESTS[s.test]+" practice test in this app"; act=`<button class="btn ghost" style="padding:6px 12px" data-step="${di}-${si}">Start</button>`;}
+  else if(s.k==="official"){label=s.label; act=`<a class="btn ghost" style="padding:6px 12px;text-decoration:none" href="${OFFICIAL}" target="_blank" rel="noopener">Open</a>`;}
+  else if(s.k==="extra"){label=s.label; act=`<a class="btn ghost" style="padding:6px 12px;text-decoration:none" href="${s.url}" target="_blank" rel="noopener">Open</a>`;}
+  else if(s.k==="weak"){label=s.label; const w=weakTopics(S.me,s.test).slice(0,s.test==="all"?1:2).map(r=>lessonForTopic(r.k)).filter(Boolean);
+    act = w.length? w.map(l=>`<button class="btn ghost" style="padding:6px 12px" data-lesson="${l.id}" title="${esc(l.title)}">${esc(l.title.split(":")[0])}</button>`).join(" ") : '<span class="muted" style="font-size:13px">Take a test first</span>';}
+  else {label=s.label;}
+  return `<div class="step"><span class="m">${s.m} min</span><span>${esc(label)}</span><span class="act">${act}</span></div>`;
+}
+function renderPlan(){
+  const plan=S.me.plan||{}; const D=window.DAYS||[];
+  $app.innerHTML=`<section class="card"><h1>14-day study plan</h1>
+   <p class="muted">Each day is timed to fit one hour, including the time to read that day's lessons. Every lesson link opens inside this app. Check off a day when you finish it.</p>
+   <div class="row"><label for="pstart" class="muted">Day 1 is</label><input type="date" id="pstart" value="${S.me.planStart||""}"><span class="muted" style="font-size:13px">Pick a date to see the calendar dates.</span></div></section>
+   ${D.map((d,i)=>{const tot=d.steps.reduce((a,s)=>a+s.m,0), done=!!plan["d"+(i+1)];
+    return `<section class="card day ${done?"done":""}"><div class="dayhead"><div><p class="muted" style="font-size:13px">Day ${i+1}${dayDate(i)?" · "+dayDate(i):""} · ${tot} min</p><h2>${esc(d.title)}</h2></div>
+    <label class="row" style="gap:6px;font-size:14px" for="d${i+1}"><input type="checkbox" id="d${i+1}" ${done?"checked":""}>Done</label></div>
+    ${d.steps.map((s,j)=>stepHTML(s,i,j)).join("")}</section>`;}).join("")}`;
+  document.getElementById("pstart").onchange=e=>{S.me.planStart=e.target.value||null; saveMe(); renderPlan();};
+  $app.querySelectorAll(".dayhead input").forEach(cb=>cb.onchange=()=>{S.me.plan=Object.assign({},S.me.plan,{[cb.id]:cb.checked}); saveMe(); sendActivity(cb.checked?"Plan day done":"Plan day unchecked", "Day "+cb.id.slice(1)+": "+((window.DAYS||[])[+cb.id.slice(1)-1]||{}).title); renderPlan();});
+  $app.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{const [di,si]=b.dataset.step.split("-").map(Number); const s=D[di].steps[si];
+    if(s.k==="drill") startRun(s.test,"drill",s.topics); else startRun(s.test,"full");});
+  bindLessonLinks();
+}
+
+/* ---------------- Parent dashboard ---------------- */
+function toCSV(st){
+  const lines=[["student","attempt_id","finished_at","test","mode","drill_topic","question_id","skill","chosen_answer","correct_answer","is_correct","seconds"].join(",")];
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  st.forEach(s=>(s.attempts||[]).forEach(a=>(a.answers||[]).forEach(x=>{const Q=BYID[x.q]||{options:[]};
+    lines.push([s.name,a.id,a.finishedAt,a.test,a.mode,tlabel(a),x.q,TOPICS[x.topic]||x.topic,Q.options[x.chosen],Q.options[Q.a],x.right?"yes":"no",x.secs].map(q).join(","));})));
+  return lines.join("\n");
+}
+
+init();
+</script>
+</body>
+</html>
