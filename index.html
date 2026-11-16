@@ -222,6 +222,311 @@ const BANK = [
 {id:"m22",test:"math",topic:"geometry",prompt:"A rectangle has an area of 48 and a length of 8. What is its perimeter?",options:["14","24","28","40"],a:2,explain:"Width = 48 ÷ 8 = 6. Perimeter = 2(8 + 6) = 28."},
 {id:"m23",test:"math",topic:"geometry",prompt:"What is the area of a circle with radius 5?",options:["5π","10π","25π","100π"],a:2,explain:"Area = πr² = π × 25 = 25π. (10π is the circumference.)"}
 ];
+/* Extra Writing questions w22–w90 */
+const MORE_W = [
+/* boundaries */
+["w22","boundaries","The concert was sold out[[, we]] watched it online instead.",[NC,", so we","; so, we"," we"],1,"Two complete sentences joined by only a comma is a comma splice. Add a FANBOYS word: “, so we.”"],
+["w23","boundaries","[[Hoping to finish early. Kayla]] skipped lunch.",[NC,"Hoping to finish early, Kayla","Hoping to finish early; Kayla","Kayla hoped to finish early, she"],1,"“Hoping to finish early” is a fragment. Attach it to the sentence with a comma."],
+["w24","boundaries","My grandmother grew up in Puerto Rico[[; she]] still makes the dishes she learned there.",[NC,", she"," she",", and, she"],0,"Both sides are complete sentences, so a semicolon is correct. The original works."],
+["w25","boundaries","The museum is free on Sundays[[, therefore, it]] is always crowded.",[NC,"; therefore, it",", therefore it"," therefore; it"],1,"“Therefore” can't join sentences with a comma. Use a semicolon before it and a comma after."],
+["w26","boundaries","[[Although the hike was long, the]] views made it worth the effort.",[NC,"Although the hike was long. The","The hike was long, the","Although the hike was long; the"],0,"A dependent part (Although…) followed by a comma and a complete sentence is correct."],
+["w27","boundaries","Leo forgot his umbrella[[. Which]] is why he arrived soaked.",[NC,", which","; which",". This, which"],1,"“Which is why he arrived soaked” is a fragment. Join it with a comma."],
+["w28","boundaries","The printer jammed again[[ the office]] manager called a technician.",[NC,". The office",", the office","; and the office"],1,"Run-on: two sentences with nothing between them. A period separates them."],
+["w29","boundaries","She wanted to apply for the scholarship[[, but the]] deadline had already passed.",[NC,"; but, the"," but, the",", but, the"],0,"Comma + but correctly joins two complete sentences. No comma after but."],
+["w30","boundaries","Engineers tested the bridge for months[[. Making]] sure it could handle heavy trucks.",[NC,", making","; making",". Make"],1,"“Making sure it could handle heavy trucks” is a fragment. Attach it with a comma."],
+["w31","boundaries","The city added new bike lanes last year[[, as a result, more]] people now ride to work.",[NC,"; as a result, more",", as a result more"," as a result, more"],1,"“As a result” is not a joining word. Use a semicolon before it and a comma after."],
+["w32","boundaries","[[When the power went out, we]] lit candles and played cards.",[NC,"When the power went out. We","The power went out, we","When the power went out; we"],0,"Dependent part first, then a comma, then the main sentence. The original is correct."],
+/* punctuation */
+["w33","punctuation","Our neighbor[[ a retired firefighter]] teaches CPR classes at the library.",[NC,", a retired firefighter,",", a retired firefighter"," a retired firefighter,"],1,"“A retired firefighter” is extra information, so it needs a comma on both sides."],
+["w34","punctuation","The [[childrens']] museum opens at nine.",[NC,"children's","childrens","childrens's"],1,"Children is already plural and doesn't end in s, so add 's: children's."],
+["w35","punctuation","You will need the following[[: a pencil,]] a calculator, and a photo ID.",[NC,"; a pencil,"," a pencil,",": a pencil"],0,"“You will need the following” is a complete sentence, so a colon can introduce the list. The comma after pencil separates list items."],
+["w36","punctuation","Each of the [[team's]] players received a medal.",[NC,"teams","teams'","teams's"],0,"One team owns the players, so team's is correct."],
+["w37","punctuation","The book[[, that I borrowed from Sam,]] is overdue.",[NC," that I borrowed from Sam",", that I borrowed from Sam"," that, I borrowed from Sam,"],1,"“That I borrowed from Sam” tells which book (essential), and clauses with that never take commas."],
+["w38","punctuation","[[Before the storm hit the town]] officials closed the schools.",[NC,"Before the storm hit the town,","Before the storm, hit the town","Before the storm hit the town;"],1,"Put a comma after an introductory dependent part. A semicolon needs complete sentences on both sides."],
+["w39","punctuation","The dog chased [[it's]] own tail for ten minutes.",[NC,"its","its'","it is"],1,"“It is own tail” makes no sense. The possessive is its (no apostrophe)."],
+["w40","punctuation","The tour stops in Paris, France[[, Rome, Italy, and]] Madrid, Spain.",[NC,"; Rome, Italy; and",", Rome, Italy; and","; Rome Italy; and"],1,"List items that already contain commas are separated with semicolons."],
+["w41","punctuation","[[Their]] going to announce the winners at noon.",[NC,"There","They're","Theyre"],2,"“They are going to announce” → they're."],
+["w42","punctuation","The new phone has one major [[flaw — its]] battery dies quickly.",[NC,"flaw, its","flaw its","flaw, — its"],0,"A single dash can introduce an explanation, like a colon. A comma there would create a comma splice."],
+["w43","punctuation","[[Who's]] backpack was left on the bus?",[NC,"Whose","Whos","Who is"],1,"“Who is backpack” makes no sense. The possessive is whose."],
+["w44","punctuation","The manager reviewed the report[[, and]] signed it before lunch.",[NC," and",", and,","; and"],1,"“Signed it before lunch” has no new subject, so it isn't a complete sentence. No comma before and."],
+/* agreement */
+["w45","agreement","The players on the visiting team [[was]] exhausted after the game.",[NC,"were","is","has been"],1,"Cross out “on the visiting team.” The subject is players (plural): were."],
+["w46","agreement","Neither the manager nor the employees [[knows]] the password.",[NC,"know","is knowing","has known"],1,"With neither/nor, the verb matches the closer subject: employees know."],
+["w47","agreement","Every one of the cookies [[were]] eaten before noon.",[NC,"was","are","have been"],1,"“Every one” is singular. Cross out “of the cookies”: every one was."],
+["w48","agreement","The jury [[have]] reached its verdict.",[NC,"has","are","were"],1,"A jury acts as one group, and the sentence uses its, so the verb is singular: has."],
+["w49","agreement","There [[is]] three reasons to start saving early.",[NC,"are","was","has been"],1,"Flip it: three reasons are there. Plural subject, plural verb."],
+["w50","agreement","The students must bring [[his or her]] permission slips.",[NC,"their","its","there"],1,"Students is plural, so the pronoun is their."],
+["w51","agreement","Mom asked my brother and [[I]] to set the table.",[NC,"me","myself","mine"],1,"Drop “my brother and”: Mom asked me."],
+["w52","agreement","[[Her and Dana]] organized the food drive.",[NC,"She and Dana","Dana and her","Herself and Dana"],1,"Drop “and Dana”: she organized (not her organized)."],
+["w53","agreement","To [[who]] should I send the application?",[NC,"whom","whose","who's"],1,"Answer it: send it to him. Him → whom."],
+["w54","agreement","The coach, as well as the players, [[are]] proud of the season.",[NC,"is","were","have been"],1,"Cross out “as well as the players.” The subject is coach: is."],
+["w55","agreement","When Rosa met Mia at the airport after Mia's flight, [[she]] was tired from the long trip.",[NC,"Mia","they","it"],1,"“She” could mean Rosa or Mia. Naming Mia, who took the flight, makes it clear."],
+/* tense_mod */
+["w56","tense_mod","Yesterday, the team [[practices]] for three hours.",[NC,"practiced","will practice","has practiced"],1,"“Yesterday” signals past tense: practiced."],
+["w57","tense_mod","By the time the ambulance arrived, the crowd [[already left]].",[NC,"had already left","has already left","already leaves"],1,"The crowd left before the ambulance arrived. The earlier past action uses had."],
+["w58","tense_mod","She has [[went]] to every home game this year.",[NC,"gone","goes","going"],1,"After has, use the third form: has gone."],
+["w59","tense_mod","[[Barking loudly, the mail carrier was chased by the dog.]]",[NC,"Barking loudly, the dog chased the mail carrier.","The mail carrier, barking loudly, was chased by the dog.","Barking loudly, the mail carrier ran from the dog."],1,"The dog is barking, so the dog must come right after the comma."],
+["w60","tense_mod","[[She found a wallet walking home from school.]]",[NC,"Walking home from school, she found a wallet.","A wallet walking home from school was found by her.","She found, walking home, a wallet from school."],1,"In the original, the wallet seems to be walking. Put “she” right after the opening phrase."],
+["w61","tense_mod","The new job requires answering phones, scheduling meetings, and [[to manage]] the budget.",[NC,"managing","manages","management of"],1,"List items must match: answering, scheduling, managing."],
+["w62","tense_mod","Exercise improves not only your health but also [[you will sleep better]].",[NC,"your sleep","sleeping better is improved","it improves you sleeping"],1,"“Not only your health” must match “but also your sleep.”"],
+["w63","tense_mod","Reading the instructions carefully is better than [[to guess]].",[NC,"guessing","you guess","guessed"],1,"Compare matching forms: reading … than guessing."],
+["w64","tense_mod","Every morning before work, Malik [[runs]] two miles and then showers.",[NC,"ran","will have run","had run"],0,"“Every morning” and “showers” are present tense, so runs is correct."],
+["w65","tense_mod","Last week, my sister [[has started]] a new job at the hospital.",[NC,"started","starts","will start"],1,"“Last week” is a finished past time, so use simple past: started."],
+["w66","tense_mod","[[Exhausted after the long shift, Tanya fell asleep on the couch.]]",[NC,"Exhausted after the long shift, the couch was where Tanya fell asleep.","Tanya, the couch, exhausted after the long shift, fell asleep.","Exhausted, the long shift made Tanya fall asleep on the couch."],0,"Tanya is the one who is exhausted, and she comes right after the comma. The original is correct."],
+/* transitions */
+["w67","transitions","The new medicine worked well in early tests. [[Similarly,]] doctors want more studies before approving it.",[NC,"Even so,","For example,","As a result,"],1,"Good results, yet doctors want more studies: a contrast. “Even so” fits."],
+["w68","transitions","Our town has many places to exercise. [[For instance,]] the park has a walking trail and free tennis courts.",[NC,"However,","In contrast,","Instead,"],0,"The park is an example of a place to exercise. The original is correct."],
+["w69","transitions","Jamal forgot to set his alarm. [[In addition,]] he was late for his exam.",[NC,"Consequently,","For example,","Similarly,"],1,"Forgetting the alarm caused him to be late: cause and effect."],
+["w70","transitions","First, preheat the oven to 350 degrees. [[Then,]] mix the flour and sugar in a bowl.",[NC,"However,","In contrast,","Therefore,"],0,"These are steps in order. “Then” is correct."],
+["w71","transitions","Some people think owls are especially wise. [[Therefore,]] scientists have found that owls are no smarter than many other birds.",[NC,"For example,","However,","Likewise,"],2,"The science contradicts the popular belief: a contrast."],
+["w72","transitions","The library extended its hours. [[As a result,]] more students now study there in the evenings.",[NC,"Nevertheless,","On the other hand,","Meanwhile,"],0,"Longer hours led to more evening students: cause and effect. The original is correct."],
+["w73","transitions","Cats are often independent. Dogs, [[similarly,]] usually crave attention from their owners.",[NC,"by contrast,","for example,","therefore,"],1,"Independent vs. craving attention is a contrast."],
+["w74","transitions","The town council approved the new park. [[However, construction]] will begin next spring.",[NC,"Construction","For example, construction","In contrast, construction"],1,"There's no contrast or example here: the second sentence simply follows. No transition is needed."],
+["w75","transitions","The recipe calls for butter. [[In other words,]] you can use olive oil if you prefer.",[NC,"However,","As a result,","For example,"],1,"Using olive oil instead of butter is a contrast with what the recipe calls for."],
+/* concision */
+["w76","concision","The two friends [[met together for the first time]] at a summer camp.",[NC,"met for the first time","met together initially for the first time","first met together initially"],1,"“Met” already means together. Cut the repetition."],
+["w77","concision","[[At this point in time,]] the store is closed for renovations.",[NC,"Now,","At this moment in time right now,","Presently at this time,"],1,"“At this point in time” is a wordy way to say now."],
+["w78","concision","In a formal review: The essay was [[really super good]].",[NC,"excellent","a total win","awesome"],1,"Formal writing needs one precise word, not slang."],
+["w79","concision","The heavy rain will [[effect]] the game schedule.",[NC,"affect","affects","effects"],1,"The verb meaning “to influence” is affect. After will, use the base form."],
+["w80","concision","There were [[less]] students in class today than yesterday.",[NC,"fewer","lesser","more less"],1,"Students can be counted, so use fewer."],
+["w81","concision","[[The report was written by the team in a quick manner.]]",[NC,"The team wrote the report quickly.","The team, in a quick manner, wrote the report quickly.","The report, quickly, was written in a quick way by the team."],1,"Active voice and one adverb (quickly) say the same thing in fewer words."],
+["w82","concision","She [[could of]] won the race if she hadn't tripped.",[NC,"could have","could has","could've of"],1,"The correct phrase is could have. “Could of” is a spelling of how it sounds."],
+["w83","concision","The museum's new exhibit [[is one that is about]] ancient Egypt.",[NC,"is about","is one which is regarding","is one about the subject of"],1,"Shortest correct choice: the exhibit is about ancient Egypt."],
+/* organization */
+["w84","organization","Composting turns food scraps into rich soil. [[Many people enjoy eating fresh tomatoes in summer.]] Gardeners mix compost into their beds to help plants grow.<br><br>Should the underlined sentence be kept or deleted?",["Kept, because it mentions food","Kept, because it explains how compost is made","Deleted, because it doesn't relate to how compost is made or used","Deleted, because it repeats the first sentence"],2,"The paragraph is about composting. Enjoying tomatoes is off-topic."],
+["w85","organization","Walking is one of the easiest ways to stay healthy. It strengthens the heart and lowers stress.<br><br>Which sentence best concludes this paragraph?",["Best of all, it requires no equipment and can be done almost anywhere.","Many people prefer swimming.","The first sneakers were made in the 1800s.","Walking is easy."],0,"A good conclusion supports the main point (walking is an easy way to stay healthy) without changing topic."],
+["w86","organization","(1) Next, she wrote an outline. (2) Maya started her paper by choosing a topic. (3) Finally, she wrote and revised her draft.<br><br>Which order of sentences is most logical?",["1, 2, 3","2, 1, 3","3, 2, 1","2, 3, 1"],1,"“Started” comes first, “next” second, “finally” last."],
+["w87","organization","______ Bees carry pollen from flower to flower, which helps plants make seeds. Without them, many crops would produce far less food.<br><br>Which sentence best introduces this paragraph?",["Bees play a key role in growing much of our food.","Some bees can sting more than once.","Honey is sweet.","Many people are afraid of bees."],0,"The paragraph is about bees helping crops. The first choice introduces exactly that."],
+["w88","organization","The library is old. It was built in 1910. It is made of red brick.<br><br>Which choice combines these sentences most effectively?",["The library, built in 1910, is an old red-brick building.","The library is old, and it was built in 1910, and it is made of red brick.","The library is old it was built in 1910 of red brick.","Built in red brick, 1910 is when the old library was."],0,"It joins all three facts clearly with no repetition or errors."],
+["w89","organization","The school garden has become a favorite part of the day for many students.<br><br>The writer wants to add a sentence showing that the garden helps students learn. Which choice best does this?",["Science classes use the garden to study how plants grow and how soil works.","The garden is next to the parking lot.","Some students prefer the gym.","Gardens need water."],0,"Only the first choice shows learning happening in the garden."],
+["w90","organization","Video calls let families stay in touch across long distances. Grandparents can see their grandchildren grow up even when they live far away. [[Video calls also use a lot of internet data.]] For many families, these calls have become a weekly tradition.<br><br>Should the underlined sentence be kept or deleted?",["Kept, because it gives a helpful fact","Kept, because it explains why the calls are weekly","Deleted, because it interrupts the paragraph's focus on how video calls connect families","Deleted, because it contradicts the first sentence"],2,"The paragraph is about staying connected. Data use is off-topic."]
+];
+
+/* Extra Reading passages p4–p18 and questions r16–r90 */
+const MORE_P = {
+ octopus:{title:"Octopus intelligence",paras:[
+  "Octopuses are among the most intelligent animals without a backbone. In laboratories, they have learned to open screw-top jars to reach food inside, and some have escaped their tanks at night to raid neighboring ones. Unlike humans, whose nerve cells are mostly in the brain, octopuses have about two-thirds of their nerve cells in their arms. Each arm can sense and react on its own, which may explain how an octopus can search several cracks for food at once.",
+  "Scientists find octopuses hard to study, however. Most live only one to two years, and most live alone, so they do not learn from parents or groups the way many smart animals do. This puzzle makes their intelligence even more surprising: somehow, each octopus figures out much of its world on its own."]},
+ walker:{title:"Madam C.J. Walker",paras:[
+  "Sarah Breedlove was born in 1867 on a Louisiana plantation, the first child in her family born after slavery ended. Orphaned at seven and widowed at twenty, she worked for years as a washerwoman, earning about a dollar a day. In the early 1900s, troubled by her own hair loss, she began experimenting with homemade hair-care products.",
+  "Under the name Madam C.J. Walker, she turned those products into a national business. Rather than relying on stores, she trained thousands of Black women as sales agents, giving them a way to earn far more than they could as cooks or maids. By the time of her death in 1919, she was often described as one of the first American women to become a self-made millionaire. She gave much of her wealth to schools and civil rights causes."]},
+ school:{title:"Later school start times",paras:[
+  "Most American high schools begin before 8:00 a.m., and that is a mistake. During the teenage years, the body's internal clock shifts later, so many teens cannot fall asleep before 11:00 p.m. no matter how early they go to bed. When the alarm rings at 6:00 a.m., they get far less than the eight to ten hours of sleep that doctors recommend for their age.",
+  "Schools that have moved their start times later have reported fewer late arrivals and, in some cases, better grades. Critics worry about bus schedules and after-school sports, and those concerns are real. But a schedule that works against students' biology is a poor way to help them learn. Districts should treat sleep as seriously as they treat textbooks."]},
+ waitress:{title:"First shift",paras:[
+  "Dana had rehearsed her greeting all the way to the restaurant, but when the manager handed her an apron and pointed to a table of six, the words disappeared. She stood at the table with her notepad, smiling too widely, while a man in a blue cap waited for her to speak.",
+  "“First day?” he asked. She nodded, cheeks burning. “Then we'll go slow,” he said, and ordered one item at a time, pausing while she wrote. When the food came out right, he gave her a thumbs-up across the room.",
+  "That night, counting her tips at the bus stop, Dana realized she couldn't remember anything she had planned to say. She remembered only the man in the blue cap, and how much one small kindness had changed her whole shift."]},
+ homework:{title:"Passages A and B: Homework",paras:[
+  "<b>Passage A.</b> Homework gives students a chance to practice skills on their own, without a teacher nearby to help. That independent practice shows students what they truly understand. Regular assignments also build habits, such as planning time and meeting deadlines, that students will need in college and at work.",
+  "<b>Passage B.</b> Research on homework suggests that more is not always better. For younger students especially, large amounts of homework show little connection to higher achievement, and it can crowd out sleep, family time, and play. Short, focused assignments may offer the benefits of practice without the costs of overload."]},
+ bees:{title:"The waggle dance",paras:[
+  "When a honeybee finds a good patch of flowers, it returns to the hive and performs a “waggle dance.” The bee runs forward in a straight line while shaking its body, then circles back and repeats. The angle of the straight run tells the other bees which direction to fly, measured against the position of the sun. The length of the waggle tells them how far away the flowers are: the longer the waggle, the longer the trip.",
+  "The Austrian scientist Karl von Frisch spent decades decoding this dance, and in 1973 he shared the Nobel Prize for his work. His discovery showed that insects could share specific information about places they had been, something many scientists had believed only humans could do."]},
+ library:{title:"Libraries today",paras:[
+  "Public libraries are no longer just places to borrow books. Many now lend laptops and internet hotspots, offer free classes in job skills and English, and host homework help for students. Some even lend tools, musical instruments, or cake pans.",
+  "These changes reflect a simple idea: a library's job is to give people access to things they might not be able to afford alone. For a family without home internet, a library hotspot can make the difference between finishing an online job application and missing the deadline. Although print books remain popular, libraries have expanded their idea of what is worth sharing."]},
+ railroad:{title:"The transcontinental railroad",paras:[
+  "On May 10, 1869, workers drove a final golden spike at Promontory Summit, Utah, joining two railroad lines into the first transcontinental railroad in the United States. A journey from New York to San Francisco that had taken months by wagon or ship could now be made in about a week.",
+  "The achievement came at a high cost. Thousands of Chinese immigrants did much of the most dangerous work on the western section, blasting tunnels through the Sierra Nevada mountains for lower pay than white workers. The railroad also sped settlement onto lands where Native American nations lived, and it contributed to the near destruction of the great buffalo herds they depended on."]},
+ plastic:{title:"Microplastics",paras:[
+  "When plastic bottles and bags reach the ocean, they rarely disappear. Instead, sunlight and waves break them into smaller and smaller pieces. Fragments smaller than five millimeters, about the size of a sesame seed, are called microplastics. They have been found everywhere from Arctic ice to the deepest ocean trenches.",
+  "Because they are so small, microplastics are easily swallowed by plankton, fish, and shellfish, and they can move up the food chain to the animals, including people, that eat them. Scientists are still studying what this means for human health. What is already clear is that cleaning up pieces this tiny is nearly impossible, which is why many researchers argue that the best solution is to keep plastic out of the ocean in the first place."]},
+ chess:{title:"The notebook",paras:[
+  "Marcus joined the chess club only because his best friend did. For the first month, he lost every game, usually in fewer than twenty moves. He started to dread Thursday afternoons.",
+  "Then Ms. Patel, the club's advisor, handed him a notebook. “Write down every move of every game you lose,” she said. “Then find the one move where it went wrong.” Marcus thought it sounded like homework, but he tried it. Slowly, a pattern appeared on the pages: he kept moving his queen out too early, where it was easily trapped.",
+  "By spring, the notebook was full, and Marcus won his first tournament game. His best friend, meanwhile, had quit the club in January."]},
+ cars:{title:"Passages A and B: Car-free downtowns",paras:[
+  "<b>Passage A.</b> Closing downtown streets to cars makes city centers safer and more pleasant. When Oslo, Norway, removed most of the parking spaces from its center, the city replaced them with bike lanes, benches, and green space. Fewer cars mean cleaner air, less noise, and fewer crashes involving people on foot.",
+  "<b>Passage B.</b> Car-free downtowns sound appealing, but they can hurt the people who can least afford it. Workers who commute from areas without good public transit may have no other way to reach their jobs, and small shops can lose customers who can no longer park nearby. Before limiting cars, cities must make sure buses and trains can carry everyone who needs to get downtown."]},
+ sleep:{title:"Sleep and memory",paras:[
+  "For a long time, sleep was thought of as simply a period of rest. Scientists now know that the brain stays busy at night. During deep sleep, the brain appears to replay and organize information learned during the day, strengthening some memories and letting others fade.",
+  "In one common type of experiment, two groups of people learn the same list of words. One group sleeps before being tested; the other stays awake for the same number of hours. Again and again, the group that slept remembers more. For students, the lesson is clear: staying up all night to cram may mean learning less, not more."]},
+ parks:{title:"Rosa Parks",paras:[
+  "On December 1, 1955, Rosa Parks was arrested in Montgomery, Alabama, for refusing to give up her bus seat to a white passenger. She is often remembered as a tired seamstress who simply did not want to stand. In fact, Parks was an experienced activist who had worked for years as secretary of the local NAACP chapter.",
+  "Her arrest sparked the Montgomery bus boycott. For 381 days, most of the city's Black residents refused to ride the buses, walking or sharing rides instead. The boycott ended after the U.S. Supreme Court upheld a ruling that segregated buses were unconstitutional. It also brought national attention to a young minister who helped lead it, Martin Luther King Jr."]},
+ interest:{title:"Compound interest",paras:[
+  "Albert Einstein may never have called compound interest “the eighth wonder of the world,” but the idea deserves the praise. With simple interest, you earn money only on the amount you first saved. With compound interest, you also earn interest on your interest. If you save $1,000 at 5 percent compounded yearly, you have $1,050 after one year. In the second year, you earn 5 percent on $1,050, not just on $1,000.",
+  "The difference starts small but grows quickly over time. For this reason, financial advisers often say that when you start saving matters more than how much you save at first. A person who saves a little each month starting at age twenty may end up with more than someone who saves twice as much but waits until forty."]},
+ storm:{title:"The storm",paras:[
+  "All afternoon the sky over the farm had turned the color of an old bruise. Grandfather kept glancing at it from the porch, saying nothing, while the chickens crowded into the barn on their own. By the time the first drops hit the dust, he had already closed the shutters, filled the lanterns, and led the horses inside.",
+  "I asked him how he knew. He pointed at the chickens, then at the swallows flying low over the field. “They told me hours ago,” he said. “You just have to listen.”"]}
+};
+
+const MORE_R = [
+/* octopus */
+["r16","main_idea","octopus","Which choice best states the main idea of the passage?",["Octopuses are highly intelligent in unusual ways that still puzzle scientists.","Octopuses can open screw-top jars.","Octopuses live only one to two years.","Octopuses are smarter than humans."],0,"Only the first choice covers both paragraphs. D is never stated (too extreme)."],
+["r17","detail","octopus","According to the passage, where are most of an octopus's nerve cells?",["In its arms","In its head","Split evenly between head and arms","In its skin"],0,"Paragraph 1: about two-thirds of their nerve cells are in their arms."],
+["r18","inference","octopus","Why does the author find octopus intelligence “even more surprising”?",["Octopuses live short lives and mostly learn without others.","Octopuses have no nerve cells.","Octopuses live only in laboratories.","Octopuses cannot see well."],0,"Paragraph 2 explains they live 1–2 years and alone, so they don't learn from parents or groups."],
+["r19","vocab","octopus","As used in paragraph 1, “raid” most nearly means",["break into and take food from","clean","protect","build"],0,"The octopuses escape at night to get into other tanks, most likely for food."],
+["r20","purpose","octopus","Why does the author mention octopuses escaping their tanks at night?",["As evidence of octopus intelligence","To show that labs are poorly built","To criticize scientists","To explain how long octopuses live"],0,"The escapes appear right after the claim that octopuses are intelligent, as support."],
+/* walker */
+["r21","main_idea","walker","Which choice best states the main idea of the passage?",["Walker rose from poverty to build a major business that also created opportunities for others.","Washerwomen earned about a dollar a day.","Hair loss was common in the early 1900s.","Walker supported schools."],0,"The first choice covers her early life, her business, and her impact. The others are details."],
+["r22","detail","walker","According to the passage, how did Walker sell her products?",["She trained thousands of Black women as sales agents.","She sold them in department stores.","She sold them only through her family.","She sold them in other countries."],0,"Paragraph 2: rather than relying on stores, she trained sales agents."],
+["r23","inference","walker","The passage suggests that many of Walker's sales agents valued the job because",["it paid more than many other jobs open to them.","it required no training.","it made them famous.","it was sold only in stores."],0,"Paragraph 2 says it let them earn far more than they could as cooks or maids."],
+["r24","structure","walker","How is the passage mainly organized?",["In time order through Walker's life","As a comparison of two businesses","As a list of problems and solutions","As an argument with counterarguments"],0,"It moves from her birth in 1867 to her death in 1919."],
+["r25","purpose","walker","What is the main purpose of paragraph 1?",["To show the hardships Walker faced before her success","To explain how hair-care products work","To describe life in Louisiana","To argue about wages"],0,"Paragraph 1 describes her poverty and losses before her business began."],
+/* school */
+["r26","purpose","school","The main purpose of the passage is to",["argue that high schools should start later.","describe how bus schedules work.","explain the science of dreams.","compare different school districts."],0,"The author calls early start times “a mistake” and says districts “should” change: an argument."],
+["r27","detail","school","According to the passage, why can't many teens fall asleep early?",["Their internal clocks shift later.","They have too much homework.","They use their phones at night.","They drink caffeine."],0,"Paragraph 1 names the internal clock. B, C, and D may be true in life but aren't in the passage."],
+["r28","purpose","school","Which sentence from the passage expresses an opinion rather than a fact?",["Districts should treat sleep as seriously as they treat textbooks.","Most American high schools begin before 8:00 a.m.","During the teenage years, the body's internal clock shifts later.","Some schools reported fewer late arrivals."],0,"“Should” is a judgment word. The others can be checked."],
+["r29","inference","school","How does the author respond to the critics?",["By admitting their concerns are real but arguing student health matters more","By saying the critics are wrong about buses","By ignoring them completely","By agreeing that schools should not change"],0,"“Those concerns are real. But…” accepts the point, then argues the other way."],
+["r30","vocab","school","As used in paragraph 1, “shifts” most nearly means",["moves","work periods","trades","tricks"],0,"The clock moves later. “Work periods” is the noun meaning (a trap)."],
+/* waitress */
+["r31","inference","waitress","At the start of the passage, Dana most likely feels",["nervous","bored","angry","confident"],0,"Her words disappear and she smiles too widely: signs of nerves."],
+["r32","inference","waitress","The man in the blue cap is best described as",["patient and kind","rude and demanding","in a hurry","confused"],0,"He offers to go slow, orders one item at a time, and gives her a thumbs-up."],
+["r33","vocab","waitress","The phrase “cheeks burning” suggests that Dana is",["embarrassed","sunburned","sick with a fever","furious"],0,"Blushing after being asked if it's her first day shows embarrassment."],
+["r34","main_idea","waitress","Which choice best states the central idea of the passage?",["A small act of kindness can make a hard experience easier.","Restaurants are busy on weekends.","Waiting for the bus is tiring.","Rehearsing always guarantees success."],0,"The last paragraph states it: one small kindness changed her whole shift."],
+["r35","structure","waitress","The passage is mainly organized as",["a sequence of events during one shift","a comparison of two restaurants","a list of rules for servers","an argument with evidence"],0,"It follows Dana from arriving, to serving, to the bus stop that night."],
+/* homework */
+["r36","purpose","homework","The main purpose of Passage A is to",["explain the benefits of homework.","argue that homework should be banned.","describe research on young students.","compare college and work."],0,"Passage A lists what homework does for students."],
+["r37","paired","homework","Which choice best describes how Passage B relates to Passage A?",["Passage B accepts that practice has value but warns against too much homework.","Passage B completely rejects homework.","Passage B fully agrees with Passage A.","Passage B is mainly about college."],0,"B supports “short, focused assignments”: it qualifies A rather than rejecting it."],
+["r38","detail","homework","According to Passage B, what can large amounts of homework crowd out?",["Sleep, family time, and play","Teacher help","Deadlines","College preparation"],0,"Passage B names sleep, family time, and play."],
+["r39","paired","homework","Both authors would most likely agree that",["practice can help students learn.","homework should be banned.","more homework is always better.","homework has no effect."],0,"A praises practice; B says short assignments keep “the benefits of practice.”"],
+["r40","vocab","homework","As used in Passage B, “overload” most nearly means",["too much work","a heavy truck","an electrical surge","a delay"],0,"Contrasted with short, focused assignments, overload means too much homework."],
+/* bees */
+["r41","detail","bees","According to the passage, what does the length of the waggle tell other bees?",["How far away the flowers are","Which direction to fly","What kind of flowers they are","How many flowers there are"],0,"“The longer the waggle, the longer the trip.” Direction comes from the angle."],
+["r42","main_idea","bees","Which choice best states the main idea of the passage?",["Honeybees use a dance to share where food is, a discovery that changed how scientists viewed insects.","Karl von Frisch was Austrian.","Bees prefer sunny days.","The waggle dance is the longest bee behavior."],0,"It covers both paragraphs: the dance and the importance of discovering it."],
+["r43","inference","bees","Before von Frisch's work, many scientists most likely believed that",["insects could not share detailed information about locations.","bees could not fly far.","bees did not use the sun.","bees danced only in summer."],0,"The last sentence: many believed only humans could share such information."],
+["r44","purpose","bees","Why does the author mention the Nobel Prize?",["To show how important von Frisch's discovery was","To explain how prizes are chosen","To compare different scientists","To describe Austria"],0,"Winning a Nobel Prize signals the discovery's importance."],
+["r45","vocab","bees","As used in paragraph 2, “decoding” most nearly means",["figuring out the meaning of","hiding","recording","inventing"],0,"Von Frisch worked out what the dance meant."],
+/* library */
+["r46","main_idea","library","Which choice best states the main idea of the passage?",["Libraries have expanded what they offer, based on the idea of giving people access.","Libraries no longer lend books.","Some libraries lend cake pans.","Internet service is expensive."],0,"B twists the passage: it says print books remain popular. C and D are details."],
+["r47","vocab","library","As used in paragraph 2, “reflect” most nearly means",["show","bounce back light","think deeply about","copy"],0,"The changes show a simple idea. The light meaning is a trap."],
+["r48","inference","library","The author would most likely agree that",["print books still matter, but libraries now serve more needs.","libraries should stop lending books.","only students use libraries.","libraries are less important than they used to be."],0,"Print books “remain popular,” and libraries “expanded” what they share."],
+["r49","purpose","library","Why does the author mention an online job application?",["To give an example of how library services help people","To explain how to apply for jobs","To argue that internet should be free everywhere","To show that libraries are crowded"],0,"It illustrates the idea of access with a concrete situation."],
+["r50","detail","library","Which of the following is NOT mentioned as something libraries lend?",["Cars","Laptops","Tools","Cake pans"],0,"Laptops, tools, and cake pans are all listed. Cars are not."],
+/* railroad */
+["r51","main_idea","railroad","Which choice best states the main idea of the passage?",["The railroad transformed travel, but at a great human cost.","A golden spike was used in 1869.","Buffalo herds once covered the plains.","Chinese workers were paid less."],0,"Paragraph 1 is the achievement; paragraph 2 is the cost. Only A covers both."],
+["r52","detail","railroad","According to the passage, about how long did the trip from New York to San Francisco take after the railroad was finished?",["About a week","Several months","One day","One year"],0,"Paragraph 1: “in about a week.” Months was the time before."],
+["r53","structure","railroad","How is the passage organized?",["It describes an achievement, then its costs.","It lists several railroads in time order.","It compares wagons with ships.","It asks and answers questions."],0,"Paragraph 2 opens with “The achievement came at a high cost.”"],
+["r54","inference","railroad","The detail that Chinese workers received “lower pay than white workers” suggests that they",["were treated unfairly.","were less skilled.","asked to be paid less.","did not work on tunnels."],0,"They did the most dangerous work for less pay, which shows unfair treatment."],
+["r55","vocab","railroad","As used in paragraph 2, “sped” most nearly means",["made happen faster","drove over the speed limit","slowed down","blocked"],0,"The railroad made settlement happen faster."],
+/* plastic */
+["r56","detail","plastic","According to the passage, microplastics are pieces of plastic that are",["smaller than five millimeters","made only from bottles","found only in the Arctic","larger than a sesame seed"],0,"Paragraph 1 defines them as smaller than five millimeters."],
+["r57","main_idea","plastic","Which choice best states the main idea of the passage?",["Plastic breaks into tiny pieces that spread widely and are hard to remove, so prevention matters most.","Plankton eat microplastics.","Sunlight is harmful to oceans.","Scientists study the Arctic."],0,"It covers how microplastics form, spread, and why prevention is favored."],
+["r58","inference","plastic","Why do many researchers favor keeping plastic out of the ocean?",["Because tiny pieces are nearly impossible to clean up","Because plastic is expensive","Because fish prefer plastic","Because the health effects are fully known"],0,"The last sentence links prevention to how hard cleanup is. D is wrong: scientists are still studying health effects."],
+["r59","purpose","plastic","Why does the author compare microplastics to a sesame seed?",["To help readers picture their size","To show that plastic is a food","To argue that seeds are harmful","To describe ocean plants"],0,"A familiar object makes “five millimeters” easy to imagine."],
+["r60","inference","plastic","Which claim is best supported by the passage?",["Scientists are still learning how microplastics affect human health.","Microplastics have been proven to cause disease.","Microplastics are found only in the Arctic.","Waves remove plastic from the ocean completely."],0,"The passage says scientists are “still studying” this. B is too extreme."],
+/* chess */
+["r61","main_idea","chess","Which choice best states the central idea of the passage?",["Studying your mistakes can lead to real improvement.","Chess is too hard for beginners.","Friends should join clubs together.","Notebooks are useful for homework."],0,"Marcus improves by recording losses and finding the move where it went wrong."],
+["r62","inference","chess","How does Marcus first feel about the notebook idea?",["Doubtful","Excited","Angry","Afraid"],0,"He thought it “sounded like homework, but he tried it.”"],
+["r63","detail","chess","What pattern did Marcus find in his notebook?",["He moved his queen out too early.","He played too slowly.","He lost only on Thursdays.","He forgot to protect his king."],0,"Paragraph 2 names the queen moving out too early."],
+["r64","purpose","chess","Why does the author end with the detail about Marcus's best friend?",["To contrast Marcus, who stayed and improved, with the friend who quit","To show the friend was a better player","To suggest friendship matters more than chess","To explain why the club closed"],0,"Marcus joined only because of the friend, yet he is the one who stuck with it."],
+["r65","vocab","chess","As used in paragraph 1, “dread” most nearly means",["look ahead to with fear","enjoy","forget","plan carefully"],0,"After losing every game, he feared Thursday afternoons."],
+/* cars */
+["r66","purpose","cars","The main purpose of Passage A is to",["argue that car-free downtowns benefit cities.","explain how buses work.","describe the history of Oslo.","warn about small businesses."],0,"Passage A lists benefits: safer, more pleasant, cleaner air."],
+["r67","paired","cars","Which choice best describes how Passage B relates to Passage A?",["Passage B raises concerns about who could be harmed, without rejecting the idea outright.","Passage B completely agrees with Passage A.","Passage B proves that Oslo's plan failed.","Passage B discusses a different topic."],0,"B says the idea “sounds appealing” but sets a condition first: it qualifies A."],
+["r68","detail","cars","According to Passage B, what must cities do before limiting cars?",["Make sure public transit can carry everyone who needs to get downtown","Build more parking garages","Close small shops","Ask Oslo for advice"],0,"The last sentence of Passage B states this."],
+["r69","paired","cars","Both passages discuss",["the effects of limiting cars in downtown areas.","the history of public transit.","why people prefer driving.","how to build bike lanes."],0,"Both are about car-free or car-limited downtowns, from different angles."],
+["r70","vocab","cars","As used in Passage B, “appealing” most nearly means",["attractive","asking a court to review","confusing","expensive"],0,"“Sound appealing” means sound attractive. The court meaning is a trap."],
+/* sleep */
+["r71","main_idea","sleep","Which choice best states the main idea of the passage?",["Sleep helps the brain strengthen memories, so it matters for learning.","Scientists once thought sleep was rest.","Word lists are hard to remember.","Students should study at night."],0,"The passage moves from what the brain does in sleep to what that means for students."],
+["r72","structure","sleep","What is the main role of paragraph 2?",["It describes experiments that support the idea in paragraph 1.","It argues against paragraph 1.","It tells a story about a student.","It introduces a new topic."],0,"The experiments show the group that slept remembered more, supporting paragraph 1."],
+["r73","inference","sleep","Based on the passage, the author would most likely advise a student the night before a test to",["get a full night of sleep.","stay up all night studying.","study only in the morning.","avoid studying word lists."],0,"The last sentence warns that cramming all night may mean learning less."],
+["r74","detail","sleep","In the experiment described, the group that slept",["remembered more","remembered less","learned a different list","stayed awake longer"],0,"“Again and again, the group that slept remembers more.”"],
+["r75","vocab","sleep","As used in paragraph 2, “cram” most nearly means",["study a lot in a short time","push into a small space","eat quickly","forget"],0,"Staying up all night to cram means studying hard at the last minute."],
+/* parks */
+["r76","purpose","parks","Why does the author write “In fact, Parks was an experienced activist”?",["To correct a common but incomplete picture of Parks","To show she was a seamstress","To argue that she was tired","To describe the NAACP's history"],0,"It follows the popular image of a tired seamstress and adds the fuller truth."],
+["r77","detail","parks","According to the passage, how long did the bus boycott last?",["381 days","One week","One month","Ten years"],0,"Paragraph 2: “For 381 days.”"],
+["r78","inference","parks","The passage suggests that the boycott required",["commitment and sacrifice from many residents","help from the bus companies","court approval to begin","only a few people"],0,"Most Black residents walked or shared rides for over a year."],
+["r79","main_idea","parks","Which choice best states the main idea of the passage?",["Parks, a committed activist, helped spark a long boycott that led to change.","Parks worked as a seamstress.","Montgomery had many buses.","The Supreme Court decides many cases."],0,"It covers both paragraphs: who Parks really was and what her arrest led to."],
+["r80","vocab","parks","As used in paragraph 2, “sparked” most nearly means",["started","lit a fire","flashed","ended"],0,"Her arrest started the boycott."],
+/* interest */
+["r81","detail","interest","According to the passage, with compound interest you earn interest on",["both your savings and the interest already earned","only the amount you first saved","only the interest","nothing until the second year"],0,"“You also earn interest on your interest.”"],
+["r82","purpose","interest","Why does the author open with the Einstein quotation while noting he “may never have” said it?",["To grab attention while being honest that the quote may not be real","To prove Einstein was a banker","To argue that Einstein was wrong","To explain simple interest"],0,"The quote is a catchy opener; the author admits it may be falsely credited."],
+["r83","inference","interest","The author would most likely advise a young person to",["start saving early, even small amounts.","wait until forty to save.","avoid savings accounts.","save only large amounts."],0,"Paragraph 2: when you start matters more than how much you save at first."],
+["r84","structure","interest","How is the passage organized?",["It explains a concept, gives an example, then draws a practical lesson.","It tells a story about Einstein's life.","It compares two banks.","It lists questions and answers."],0,"Definition and $1,000 example in paragraph 1; the lesson about starting early in paragraph 2."],
+["r85","main_idea","interest","Which choice best states the main idea of the passage?",["Compound interest makes savings grow faster over time, so starting early matters.","Einstein studied money.","Simple interest is better than compound interest.","Five percent is a high interest rate."],0,"It covers both the concept and its lesson."],
+/* storm */
+["r86","inference","storm","Grandfather is best described as",["observant and prepared","careless","frightened","talkative"],0,"He watches the sky and animals and gets everything ready before the rain."],
+["r87","vocab","storm","The phrase “the color of an old bruise” suggests that the sky looked",["dark and threatening","bright and clear","pink and pretty","pale and white"],0,"An old bruise is dark purple and yellowish: a stormy sky."],
+["r88","detail","storm","What does Grandfather point to when the narrator asks how he knew?",["The chickens and the swallows","The clouds and the wind","A weather report","The horses"],0,"“He pointed at the chickens, then at the swallows.”"],
+["r89","main_idea","storm","Which choice best states the central idea of the passage?",["Paying close attention to nature can warn you of what's coming.","Farms are dangerous in storms.","Chickens are smarter than horses.","Storms come every afternoon."],0,"“They told me hours ago… You just have to listen.”"],
+["r90","inference","storm","How does the narrator feel at first about Grandfather's preparations?",["Curious about how he knew the storm was coming","Angry that he closed the shutters","Bored by the farm","Certain the storm would miss them"],0,"The narrator asks him how he knew."]
+];
+
+/* Extra Math questions m24–m90 */
+const MORE_M = [
+/* percents */
+["m24","percents","What is 40% of 85?",["30","34","36","45"],1,"0.40 × 85 = 34."],
+["m25","percents","18 is what percent of 72?",["18%","25%","40%","54%"],1,"18 ÷ 72 = 0.25 = 25%."],
+["m26","percents","A restaurant bill is $120. You add a 15% tip. What is the total?",["$18","$132","$135","$138"],3,"120 × 1.15 = $138. ($18 is just the tip.)"],
+["m27","percents","A town of 2,000 people grows 10% each year. What is its population after 2 years?",["2,200","2,400","2,420","2,440"],2,"Year 1: 2,000 × 1.1 = 2,200. Year 2: 2,200 × 1.1 = 2,420."],
+["m28","percents","After a 20% discount, a shirt costs $36. What was the original price?",["$28.80","$43.20","$45","$56"],2,"You paid 80%: 0.80 × p = 36, so p = 36 ÷ 0.80 = $45."],
+["m29","percents","The ratio of boys to girls in a class is 3:5. There are 40 students. How many are boys?",["15","24","25","8"],0,"3 + 5 = 8 parts; 40 ÷ 8 = 5 per part; boys = 3 × 5 = 15."],
+["m30","percents","On a map, 1 inch = 25 miles. How many miles do 3.5 inches represent?",["75","85","87.5","90"],2,"3.5 × 25 = 87.5 miles."],
+["m31","percents","Ana types 240 words in 4 minutes. At this rate, how many words does she type in 15 minutes?",["600","840","900","960"],2,"Rate = 240 ÷ 4 = 60 words per minute; 60 × 15 = 900."],
+["m32","percents","A price drops from $60 to $45. What is the percent decrease?",["15%","25%","33%","75%"],1,"(60 − 45) ÷ 60 = 15 ÷ 60 = 0.25 = 25%."],
+["m33","percents","12 is 30% of what number?",["3.6","36","40","42"],2,"12 = 0.30 × n, so n = 12 ÷ 0.30 = 40."],
+["m34","percents","A car uses 3 gallons of gas to drive 87 miles. How many gallons does it need for 145 miles?",["4","5","6","7"],1,"87 ÷ 3 = 29 miles per gallon; 145 ÷ 29 = 5 gallons."],
+["m35","percents","Which number is greatest?",["0.6","5/8","62%","3/5"],1,"Convert: 0.6, 0.625, 0.62, 0.6. The largest is 5/8 = 0.625."],
+/* equations */
+["m36","equations","Solve for x: 5x + 8 = 2x + 23",["3","5","7","15"],1,"Subtract 2x: 3x + 8 = 23. Subtract 8: 3x = 15. x = 5."],
+["m37","equations","Solve for x: 4(x − 2) = 20",["3","5.5","7","22"],2,"Divide by 4: x − 2 = 5, so x = 7."],
+["m38","equations","Solve for x: x/3 + 4 = 10",["2","6","18","42"],2,"Subtract 4: x/3 = 6. Multiply by 3: x = 18."],
+["m39","equations","Solve: 3x + 2 ≥ 17",["x ≥ 5","x ≤ 5","x ≥ 19/3","x ≥ 15"],0,"Subtract 2: 3x ≥ 15. Divide by 3 (positive, no flip): x ≥ 5."],
+["m40","equations","Solve: 7 − 2x < 1",["x < 3","x > 3","x < −3","x > −3"],1,"Subtract 7: −2x < −6. Divide by −2 and flip: x > 3."],
+["m41","equations","The perimeter of a rectangle is P = 2l + 2w. Which equation is solved for w?",["w = (P − 2l)/2","w = P − 2l","w = (P − l)/2","w = 2P − l"],0,"Subtract 2l: P − 2l = 2w. Divide by 2: w = (P − 2l)/2."],
+["m42","equations","A taxi charges $3.50 plus $2.25 per mile. A ride costs $21.50. How many miles was it?",["6","8","9.6","10"],1,"3.50 + 2.25m = 21.50 → 2.25m = 18 → m = 8."],
+["m43","equations","The sum of two consecutive integers is 47. What is the smaller integer?",["22","23","24","25"],1,"n + (n + 1) = 47 → 2n = 46 → n = 23."],
+["m44","equations","If y = 2x + 1 and y = x + 4, what is the value of y?",["3","5","7","9"],2,"Set equal: 2x + 1 = x + 4, so x = 3. Then y = 3 + 4 = 7."],
+["m45","equations","If 2x + 3y = 12 and x = 3, what is y?",["1","2","3","6"],1,"2(3) + 3y = 12 → 6 + 3y = 12 → 3y = 6 → y = 2."],
+["m46","equations","Adult tickets cost $8 and child tickets cost $5. A family buys 10 tickets for $65. How many adult tickets did they buy?",["3","5","6","7"],1,"a + c = 10 and 8a + 5c = 65. Substitute c = 10 − a: 8a + 50 − 5a = 65 → 3a = 15 → a = 5."],
+["m47","equations","Gym A costs $20 per month plus a $50 sign-up fee. Gym B costs $30 per month with no fee. After how many months do they cost the same?",["3","4","5","6"],2,"20m + 50 = 30m → 50 = 10m → m = 5."],
+["m48","equations","Kim can work at most 40 hours this week. She has already worked 26. Which inequality shows the hours h she can still work?",["26 + h ≥ 40","26 + h ≤ 40","26h ≤ 40","h − 26 ≤ 40"],1,"Total hours (26 + h) must be at most 40: ≤."],
+/* functions */
+["m49","functions","What is the slope of the line through (−1, 4) and (3, −4)?",["−2","−1/2","2","0"],0,"(−4 − 4) ÷ (3 − (−1)) = −8 ÷ 4 = −2."],
+["m50","functions","Which equation describes a line with slope 3 that crosses the y-axis at (0, −2)?",["y = 3x − 2","y = −2x + 3","y = 3x + 2","y = −3x − 2"],0,"y = mx + b with m = 3 and b = −2."],
+["m51","functions","If g(x) = 5 − 2x, what is g(−3)?",["−1","1","11","−11"],2,"g(−3) = 5 − 2(−3) = 5 + 6 = 11."],
+["m52","functions","Which line is parallel to y = 4x − 1?",["y = 4x + 7","y = −4x − 1","y = (1/4)x","y = −(1/4)x + 2"],0,"Parallel lines have the same slope: 4."],
+["m53","functions","A table shows x = 1, 2, 3, 4 and y = 5, 8, 11, 14. Which equation fits the table?",["y = 3x + 2","y = x + 4","y = 5x","y = 3x + 5"],0,"y goes up 3 each time (slope 3). At x = 1: 3(1) + 2 = 5. ✓"],
+["m54","functions","A plumber's charge is C = 45h + 60, where h is hours worked. What does 60 represent?",["A fixed fee charged no matter how many hours","The cost per hour","The total cost","The number of hours"],0,"The constant is charged once; 45 is the hourly rate."],
+["m55","functions","Where does the line y = 2x − 6 cross the x-axis?",["(0, −6)","(3, 0)","(−3, 0)","(6, 0)"],1,"On the x-axis, y = 0: 0 = 2x − 6 → x = 3."],
+["m56","functions","If f(x) = x² + 1 and f(a) = 10, what is the positive value of a?",["2","3","9","10"],1,"a² + 1 = 10 → a² = 9 → a = 3."],
+["m57","functions","What is the slope of the line y = 5?",["0","5","1","Undefined"],0,"y = 5 is a horizontal line. Horizontal lines have slope 0."],
+["m58","functions","The point (2, k) is on the line y = 3x − 1. What is k?",["1","5","6","7"],1,"k = 3(2) − 1 = 5."],
+["m59","functions","A 12-inch candle burns 1.5 inches per hour. Which equation gives its height h after t hours?",["h = 12 − 1.5t","h = 1.5t + 12","h = 12t − 1.5","h = 1.5 − 12t"],0,"Start at 12 and lose 1.5 each hour: h = 12 − 1.5t."],
+/* exponents */
+["m60","exponents","Simplify: x⁴ · x² · x",["x⁷","x⁸","x⁶","3x⁷"],0,"Add exponents: 4 + 2 + 1 = 7. (x alone is x¹.)"],
+["m61","exponents","Simplify: (x³)⁴",["x⁷","x¹²","x⁸¹","4x³"],1,"Power of a power: multiply 3 × 4 = 12."],
+["m62","exponents","What is 2⁻³?",["−6","−8","1/8","1/6"],2,"A negative exponent flips: 1/2³ = 1/8."],
+["m63","exponents","Simplify: 12x⁵ ÷ 4x²",["3x³","8x³","3x⁷","48x³"],0,"12 ÷ 4 = 3, and subtract exponents: 5 − 2 = 3."],
+["m64","exponents","What is 5⁰ + 3²?",["9","10","14","15"],1,"5⁰ = 1 and 3² = 9, so 1 + 9 = 10."],
+["m65","exponents","Expand: (x − 5)²",["x² − 25","x² + 25","x² − 10x + 25","x² − 5x + 25"],2,"(x − 5)(x − 5) = x² − 5x − 5x + 25 = x² − 10x + 25."],
+["m66","exponents","Factor: x² − 49",["(x − 7)(x + 7)","(x − 7)²","(x + 7)²","(x − 49)(x + 1)"],0,"Difference of squares: a² − b² = (a − b)(a + b)."],
+["m67","exponents","Factor: x² + 2x − 15",["(x + 5)(x − 3)","(x − 5)(x + 3)","(x + 15)(x − 1)","(x + 3)(x + 5)"],0,"Multiply to −15, add to 2: 5 and −3."],
+["m68","exponents","What are the solutions of x² − 5x + 6 = 0?",["2 and 3","−2 and −3","1 and 6","−1 and 6"],0,"Factor: (x − 2)(x − 3) = 0, so x = 2 or x = 3."],
+["m69","exponents","Simplify: (3x² + 4x − 1) + (x² − 6x + 5)",["4x² − 2x + 4","4x² + 10x + 4","3x² − 2x + 4","4x⁴ − 2x² + 4"],0,"Combine like terms: 3x² + x² = 4x²; 4x − 6x = −2x; −1 + 5 = 4."],
+["m70","exponents","What is √49 + √16?",["√65","11","13","65"],1,"√49 = 7 and √16 = 4, so 7 + 4 = 11. (You can't add under the square root.)"],
+/* stats */
+["m71","stats","What is the mode of 4, 7, 7, 2, 9, 7, 4?",["4","6","7","9"],2,"7 appears three times, more than any other number."],
+["m72","stats","What is the range of 12, 5, 19, 8, 3?",["7","12","16","19"],2,"Highest − lowest = 19 − 3 = 16."],
+["m73","stats","The mean of five numbers is 12. Four of them are 10, 14, 9, and 15. What is the fifth number?",["10","12","13","15"],1,"Total = 5 × 12 = 60. The four add to 48, so the fifth is 60 − 48 = 12."],
+["m74","stats","A coin is flipped twice. What is the probability of getting heads both times?",["1/2","1/4","1/3","1/8"],1,"Independent events: 1/2 × 1/2 = 1/4."],
+["m75","stats","A standard die is rolled once. What is the probability of rolling an even number?",["1/6","1/3","1/2","2/3"],2,"Even numbers: 2, 4, 6. That's 3 of 6 = 1/2."],
+["m76","stats","In a survey, 60 of 200 students said they walk to school. If the school has 1,500 students, about how many walk?",["300","450","600","900"],1,"60/200 = 30%. 0.30 × 1,500 = 450."],
+["m77","stats","A bag has 4 red and 6 blue marbles. You pick one, put it back, and pick again. What is the probability both are red?",["4/25","2/5","4/5","1/5"],0,"P(red) = 4/10 = 2/5 each time. 2/5 × 2/5 = 4/25."],
+["m78","stats","Test scores are 80, 85, 90, 95, 100. If every score goes up by 5 points, what is the new mean?",["90","92.5","95","100"],2,"The old mean is 90. Adding 5 to every score adds 5 to the mean: 95."],
+["m79","stats","A neighborhood has many average homes and one mansion. Which measure best describes a typical home price?",["Mean","Median","Range","Highest value"],1,"The mansion is an outlier that pulls the mean up. The median isn't affected much."],
+["m80","stats","What is the median of 15, 22, 8, 30?",["15","18.5","18.75","22"],1,"Sort: 8, 15, 22, 30. Average the middle two: (15 + 22) ÷ 2 = 18.5. (18.75 is the mean.)"],
+["m81","stats","A spinner has 8 equal sections numbered 1 to 8. What is the probability of spinning a number greater than 6?",["1/8","1/4","3/8","1/2"],1,"Greater than 6: 7 and 8. That's 2 of 8 = 1/4."],
+/* geometry */
+["m82","geometry","A triangle has a base of 10 and a height of 7. What is its area?",["17","35","70","140"],1,"½ × 10 × 7 = 35."],
+["m83","geometry","What is the circumference of a circle with radius 4?",["4π","8π","16π","64π"],1,"C = 2πr = 2π(4) = 8π. (16π is the area.)"],
+["m84","geometry","What is the volume of a box that is 3 by 4 by 5?",["12","47","60","94"],2,"3 × 4 × 5 = 60."],
+["m85","geometry","A right triangle has a hypotenuse of 15 and one leg of 9. How long is the other leg?",["6","12","17.5","24"],1,"9² + b² = 15² → 81 + b² = 225 → b² = 144 → b = 12."],
+["m86","geometry","Two angles of a triangle measure 45° and 75°. What is the third angle?",["50°","60°","70°","120°"],1,"180 − 45 − 75 = 60°."],
+["m87","geometry","A square has a perimeter of 36. What is its area?",["9","36","81","144"],2,"Each side = 36 ÷ 4 = 9. Area = 9 × 9 = 81."],
+["m88","geometry","Two angles form a straight line. One is 128°. What is the other?",["38°","52°","62°","232°"],1,"Angles on a straight line add to 180°: 180 − 128 = 52°."],
+["m89","geometry","A rectangle's length is twice its width, and its perimeter is 54. What is its area?",["81","162","18","324"],1,"2(2w + w) = 54 → 6w = 54 → w = 9, l = 18. Area = 9 × 18 = 162."],
+["m90","geometry","A circle has an area of 36π. What is its diameter?",["6","12","18","36"],1,"πr² = 36π → r = 6 → diameter = 12."]
+];
+
+Object.assign(PASSAGES, MORE_P);
+MORE_W.forEach(([id,topic,prompt,options,a,explain])=>BANK.push({id,test:"writing",topic,prompt,options,a,explain}));
+MORE_R.forEach(([id,topic,passage,prompt,options,a,explain])=>BANK.push({id,test:"reading",topic,passage,prompt,options,a,explain}));
+MORE_M.forEach(([id,topic,prompt,options,a,explain])=>BANK.push({id,test:"math",topic,prompt,options,a,explain}));
 const BYID = Object.fromEntries(BANK.map(q=>[q.id,q]));
 
 
@@ -302,16 +607,17 @@ function renderName(){
 }
 
 /* ---------------- Home ---------------- */
+function seenCount(test){ const s=seenSet(); return BANK.filter(q=>q.test===test&&s.has(q.id)).length; }
 function bestFor(test){ const a=(S.me?.attempts||[]).filter(x=>x.test===test&&x.mode==="full"); return a.length? Math.max(...a.map(x=>x.pct)):null; }
 function renderHome(){
   const cards = Object.keys(TESTS).map(t=>{
     const qs=BANK.filter(q=>q.test===t); const tops=[...new Set(qs.map(q=>q.topic))];
     const best=bestFor(t);
     return `<div class="card"><div class="row" style="justify-content:space-between"><h2>${TESTS[t]}</h2>${best!=null?`<span class="pill ${best>=90?"good":""}">Best ${best}%</span>`:""}</div>
-    <p class="muted">${qs.length} questions · ${tops.length} skill areas</p>
+    <p class="muted">${qs.length} questions in the bank · ${seenCount(t)} seen so far<br>Full test: ${t==="reading"?READING_PASSAGES+" passages ("+READING_PASSAGES*5+" questions)":FULL_N[t]+" questions"}, new ones first</p>
     <button class="btn" data-full="${t}">Take full practice test</button>
     <div class="row"><label class="muted" for="tp-${t}">Or drill one skill</label>
-    <select id="tp-${t}">${tops.map(k=>`<option value="${k}">${TOPICS[k]} (${qs.filter(q=>q.topic===k).length})</option>`).join("")}</select>
+    <select id="tp-${t}">${tops.map(k=>`<option value="${k}">${TOPICS[k]}</option>`).join("")}</select>
     <button class="btn ghost" data-drill="${t}">Start drill</button></div></div>`;}).join("");
   $app.innerHTML = `${!SHEET_URL?`<div class="notice">Results are saved on this device only. To send them to a Google Sheet, add the sheet's web app address to config.js (see README).</div>`:""}
   ${S.saveError?`<div class="notice">This browser blocked saving (private mode?). Use a normal browser window so your progress is kept.</div>`:""}
@@ -324,10 +630,31 @@ function renderHome(){
 
 /* ---------------- Test runner ---------------- */
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const FULL_N={writing:25,math:20}, READING_PASSAGES=4, DRILL_N=8;
+function seenSet(){ return new Set(((S.me&&S.me.attempts)||[]).flatMap(a=>(a.answers||[]).map(x=>x.q))); }
+function pickFrom(pool,n,seen){ const fresh=shuffle(pool.filter(q=>!seen.has(q.id))), old=shuffle(pool.filter(q=>seen.has(q.id))); return fresh.concat(old).slice(0,n); }
+function groupByPassage(qs){ const order=[]; const by={}; qs.forEach(q=>{ if(!by[q.passage]){by[q.passage]=[];order.push(q.passage);} by[q.passage].push(q); }); return order.flatMap(p=>by[p]); }
+function buildFull(test,seen){
+  const pool=BANK.filter(q=>q.test===test);
+  if(test==="reading"){
+    const by={}; pool.forEach(q=>(by[q.passage]=by[q.passage]||[]).push(q));
+    const fresh=p=>by[p].filter(q=>!seen.has(q.id)).length;
+    const ps=shuffle(Object.keys(by)).sort((a,b)=>fresh(b)-fresh(a)).slice(0,READING_PASSAGES);
+    return ps.flatMap(p=>by[p]);
+  }
+  const n=FULL_N[test], tops=[...new Set(pool.map(q=>q.topic))];
+  const raw=tops.map(t=>({t,c:pool.filter(q=>q.topic===t).length})).map(o=>({...o,x:n*o.c/pool.length}));
+  raw.forEach(o=>o.k=Math.floor(o.x));
+  let left=n-raw.reduce((s,o)=>s+o.k,0);
+  raw.slice().sort((a,b)=>(b.x-b.k)-(a.x-a.k)).forEach(o=>{ if(left>0){o.k++;left--;} });
+  return shuffle(raw.flatMap(o=>pickFrom(pool.filter(q=>q.topic===o.t),o.k,seen)));
+}
 function startRun(test,mode,topics){
   topics=topics||[];
-  let qs=BANK.filter(q=>q.test===test&&(mode==="full"||topics.includes(q.topic)));
-  if(test!=="reading") qs=shuffle(qs);
+  const seen=seenSet();
+  let qs;
+  if(mode==="full") qs=buildFull(test,seen);
+  else { qs=pickFrom(BANK.filter(q=>q.test===test&&topics.includes(q.topic)),DRILL_N,seen); qs = test==="reading"? groupByPassage(qs) : shuffle(qs); }
   const items=qs.map(q=>({id:q.id, order: test==="writing"? q.options.map((_,i)=>i) : shuffle(q.options.map((_,i)=>i))}));
   S.run={test,mode,topics,items,i:0,answers:[],choice:null,started:Date.now(),qStart:Date.now()};
   render(); window.scrollTo(0,0);
