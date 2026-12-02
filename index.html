@@ -527,6 +527,205 @@ Object.assign(PASSAGES, MORE_P);
 MORE_W.forEach(([id,topic,prompt,options,a,explain])=>BANK.push({id,test:"writing",topic,prompt,options,a,explain}));
 MORE_R.forEach(([id,topic,passage,prompt,options,a,explain])=>BANK.push({id,test:"reading",topic,passage,prompt,options,a,explain}));
 MORE_M.forEach(([id,topic,prompt,options,a,explain])=>BANK.push({id,test:"math",topic,prompt,options,a,explain}));
+/* ===== Question set 3 (added Dec 2026): w91–w140, r91–r140, m91–m140 ===== */
+const SET3_W = [
+["w91","boundaries","The storm knocked down several trees[[, crews]] worked all night to clear the roads.",[NC,". Crews",", and, crews"," crews"],1,"Two complete sentences joined by only a comma is a comma splice. A period fixes it."],
+["w92","boundaries","[[Since the library closed early. We]] studied at a coffee shop.",[NC,"Since the library closed early, we","The library closed early, we","Since the library closed early; we"],1,"“Since the library closed early” is a fragment. Attach it with a comma."],
+["w93","boundaries","Jasmine practiced her speech every night[[; as a result,]] she felt confident on stage.",[NC,", as a result,","; as a result"," as a result,"],0,"Semicolon before “as a result,” comma after it. The original is correct."],
+["w94","boundaries","The coach blew the whistle[[ the players]] ran to the sideline.",[NC,", and the players",", the players","; and, the players"],1,"Run-on. Comma + and correctly joins two complete sentences."],
+["w95","boundaries","Many students work part-time jobs[[. While]] taking classes full time.",[NC,", while","; while",". They are while"],1,"“While taking classes full time” is a fragment. Join it with a comma."],
+["w96","boundaries","I wanted to see the movie[[, it]] had great reviews.",[NC," because it",", it,"," it"],1,"Comma splice. “Because” turns the second part into a dependent clause, which fixes it."],
+["w97","boundaries","The bakery sells fresh bread every morning[[, it]] closes at noon.",[NC,", but it",", but, it"," but it,"],1,"Comma splice. Comma + but joins the two sentences; no comma after but."],
+["w98","punctuation","The [[cat's]] water bowl was empty, so it meowed loudly.",[NC,"cats","cats'","cats's"],0,"One cat owns the bowl: cat's. The original is correct."],
+["w99","punctuation","The two [[sister's]] bedrooms are across the hall.",[NC,"sisters'","sisters","sisters's"],1,"Two sisters (plural ending in s) own the bedrooms: sisters'."],
+["w100","punctuation","[[Its]] going to rain later this afternoon.",[NC,"It's","Its'","It"],1,"“It is going to rain” → it's."],
+["w101","punctuation","The company changed [[it's]] logo last year.",[NC,"its","their","its'"],1,"“It is logo” makes no sense. Possessive: its. A company is singular, so not their."],
+["w102","punctuation","The [[mens']] soccer team won the championship.",[NC,"men's","mens","mens's"],1,"Men is already plural and doesn't end in s: add 's → men's."],
+["w103","punctuation","[[Whose]] going to drive us to the airport?",[NC,"Who's","Whos","Who'se"],1,"“Who is going to drive” → who's."],
+["w104","punctuation","I can't remember [[who's]] jacket this is.",[NC,"whose","who is","whos"],1,"“Who is jacket” makes no sense. Possessive: whose."],
+["w105","punctuation","My favorite [[teacher, Mr. Kim,]] coaches the debate team.",[NC,"teacher Mr. Kim,","teacher, Mr. Kim","teacher Mr. Kim"],0,"You have one favorite teacher, so the name is extra information: a comma on both sides. The original is correct."],
+["w106","punctuation","Students [[who finish early,]] may leave the room.",[NC,"who finish early","who, finish early,",", who finish early,"],1,"“Who finish early” tells which students may leave (essential), so no commas. Never put a comma between subject and verb."],
+["w107","punctuation","She packed everything she [[needed: sunscreen,]] a towel, and a book.",[NC,"needed; sunscreen,","needed, sunscreen","needed sunscreen:"],0,"“She packed everything she needed” is complete, so a colon can introduce the list. The original is correct."],
+["w108","punctuation","The bag [[contained: a phone,]] a wallet, and keys.",[NC,"contained a phone,","contained; a phone,","contained, a phone,"],1,"“The bag contained” isn't a complete sentence, so no colon. The list follows the verb directly."],
+["w109","punctuation","My cousin[[ — a talented painter,]] sold her first piece last week.",[NC," — a talented painter —",", a talented painter —"," a talented painter"],1,"Extra information opened with a dash must close with a dash. Never mix a dash with a comma."],
+["w110","punctuation","The answer was [[simple, we]] needed more time.",[NC,"simple: we","simple we","simple, and, we"],1,"Comma splice. A colon works after a complete sentence to introduce an explanation."],
+["w111","punctuation","Marco called his [[mom, and]] she picked him up.",[NC,"mom and,","mom, and,","mom; and,"],0,"Two complete sentences joined by comma + and. The original is correct."],
+["w112","agreement","A box of crayons [[were]] left on the bus.",[NC,"was","are","have been"],1,"Cross out “of crayons.” The subject is box: was."],
+["w113","agreement","Either the twins or their father [[pick]] up the mail each day.",[NC,"picks","are picking","have picked"],1,"With either/or, the verb matches the closer subject: father picks."],
+["w114","agreement","Each of the volunteers [[receive]] a free T-shirt.",[NC,"receives","are receiving","have received"],1,"Each is singular: each receives."],
+["w115","agreement","The class [[has]] finished its final project.",[NC,"have","are","were"],0,"The class acts as one group, and the sentence uses its: has is correct."],
+["w116","agreement","Between you and [[I]], the movie was too long.",[NC,"me","myself","mine"],1,"After between, use the object form: between you and me."],
+["w117","agreement","[[Him and his brother]] painted the fence.",[NC,"He and his brother","His brother and him","Himself and his brother"],1,"Drop “and his brother”: he painted, not him painted."],
+["w118","agreement","On the table [[sits]] three plates of food.",[NC,"sit","is sitting","has sat"],1,"Flip it: three plates sit on the table. Plural subject, plural verb."],
+["w119","tense_mod","When I was young, my family [[travels]] to Mexico every summer.",[NC,"traveled","will travel","has traveled"],1,"“When I was young” is past, so use traveled."],
+["w120","tense_mod","By the time the guests arrived, Ana [[cooked]] dinner.",[NC,"had cooked","has cooked","cooks"],1,"The cooking finished before the guests arrived: the earlier past action uses had."],
+["w121","tense_mod","He has [[ran]] three marathons.",[NC,"run","runned","running"],1,"After has, use the third form: has run."],
+["w122","tense_mod","[[Opening the door, a cold wind rushed into the room.]]",[NC,"Opening the door, Sara felt a cold wind rush into the room.","A cold wind, opening the door, rushed into the room.","Opening the door, the room filled with cold wind."],1,"The wind can't open a door. The person opening it must come right after the comma."],
+["w123","tense_mod","The job requires creativity, patience, and [[being organized]].",[NC,"organization","to organize","you organize"],1,"List items must match: creativity, patience, organization (all nouns)."],
+["w124","tense_mod","I would rather walk than [[taking]] the bus.",[NC,"take","took","to taking"],1,"Match the forms: rather walk than take."],
+["w125","tense_mod","[[Tired after the game, Luis went straight to bed.]]",[NC,"Tired after the game, the bed was where Luis went.","Luis's bed, tired after the game, was where he went.","Tired after the game, sleep came to Luis."],0,"Luis is tired, and Luis comes right after the comma. The original is correct."],
+["w126","transitions","The test was difficult. [[Therefore,]] most students passed it.",[NC,"Even so,","For example,","Similarly,"],1,"Difficult test, yet most passed: a contrast."],
+["w127","transitions","Recycling reduces waste. [[However, it]] saves energy.",[NC,"It also","For example, it","Instead, it"],1,"Saving energy is a second benefit, not a contrast: it also."],
+["w128","transitions","Many animals hibernate in winter. [[For example,]] bears sleep for months in their dens.",[NC,"However,","Therefore,","In contrast,"],0,"Bears are an example of hibernating animals. The original is correct."],
+["w129","transitions","The road was icy. [[As a result,]] the school delayed opening by two hours.",[NC,"Nevertheless,","For instance,","On the other hand,"],0,"The ice caused the delay: cause and effect. The original is correct."],
+["w130","transitions","Some people prefer e-books. [[Similarly, others]] love the feel of paper.",[NC,"Others, however,","Therefore, others","For example, others"],1,"E-books vs. paper is a contrast."],
+["w131","transitions","Add the eggs. [[Afterward,]] stir until the batter is smooth.",[NC,"However,","In contrast,","For example,"],0,"These are steps in order. The original is correct."],
+["w132","concision","The team [[collaborated together]] on the project.",[NC,"collaborated","collaborated together jointly","worked together collaboratively"],1,"Collaborate already means work together. Cut the repetition."],
+["w133","concision","[[In my personal opinion, I think]] the policy is unfair.",[NC,"I think","In my personal opinion, I personally think","My opinion that I think is"],1,"“In my personal opinion” and “I think” say the same thing. Keep one."],
+["w134","concision","There are [[less]] cars on the road on Sundays.",[NC,"fewer","lesser","more fewer"],1,"Cars can be counted: fewer."],
+["w135","concision","The new rules had a big [[affect]] on attendance.",[NC,"effect","effects","affects"],1,"After “a big,” you need a noun meaning result: effect."],
+["w136","concision","In a formal letter: I am writing to ask [[if you could maybe kinda]] send the forms.",[NC,"if you could","if you could possibly maybe","if you might kinda"],1,"Formal and concise: “if you could.”"],
+["w137","organization","Solar panels turn sunlight into electricity. Many homeowners install them to lower their energy bills. [[The sun is about 93 million miles from Earth.]] In some states, homeowners can even sell extra power back to the electric company.<br><br>Should the underlined sentence be kept or deleted?",["Kept, because it gives a scientific fact","Kept, because it explains how panels work","Deleted, because it shifts away from the paragraph's focus on how solar panels benefit homeowners","Deleted, because it contradicts the first sentence"],2,"The paragraph is about benefits to homeowners. The sun's distance is off-topic."],
+["w138","organization","(1) Finally, she submitted the form. (2) First, Rina read the instructions. (3) Then she filled in each section.<br><br>Which order of sentences is most logical?",["1, 2, 3","2, 3, 1","3, 1, 2","2, 1, 3"],1,"First → then → finally: 2, 3, 1."],
+["w139","organization","Learning a second language has many benefits. It can help with travel, open job opportunities, and even improve memory.<br><br>Which sentence best concludes this paragraph?",["For these reasons, learning another language is worth the effort.","Spanish is spoken in many countries.","Some people learn languages quickly.","Memory is important."],0,"It sums up the paragraph's point without adding a new topic."],
+["w140","organization","Mr. Lopez is our principal. He used to teach math.<br><br>Which choice combines these sentences most effectively?",["Mr. Lopez, our principal, used to teach math.","Mr. Lopez is our principal and he is a person who used to teach math.","Mr. Lopez is our principal, he used to teach math.","Our principal used to teach math, Mr. Lopez."],0,"Clear, concise, and correct. C is a comma splice."]
+];
+
+const SET3_P = {
+ hotspot:{title:"The Hawaiian hotspot",paras:[
+  "The Hawaiian Islands sit in the middle of the Pacific Ocean, thousands of miles from the edge of any tectonic plate, where most volcanoes form. Scientists explain their origin with the idea of a hotspot: a fixed area deep in the Earth where unusually hot rock rises toward the surface. As the Pacific Plate slowly moves northwest over the hotspot, magma breaks through to build a volcano. Over millions of years, the plate carries each volcano away from the hotspot, and a new one begins to form behind it.",
+  "This explains a pattern on the map. The islands in the northwest, such as Kauai, are the oldest and the most worn down by wind and rain. The Big Island of Hawaii, in the southeast, is the youngest, and its volcanoes are still active today."]},
+ garden:{title:"The windowsill",paras:[
+  "The apartment was smaller than our old house, and the window in my new room looked out on a brick wall. For the first week, I kept the blinds closed.",
+  "Then Abuela arrived with a cardboard box of clay pots and a bag of soil. Without asking, she lined the pots along my windowsill and pressed a seed into each one. “They need you to remember them,” she said. I rolled my eyes, but every morning I gave them a little water.",
+  "By the end of the month, a row of green stems was leaning toward the narrow strip of sunlight, and I had stopped closing the blinds."]},
+ vote:{title:"Winning the vote",paras:[
+  "In 1848, about 300 people gathered in Seneca Falls, New York, for the first women's rights convention in the United States. Their declaration demanded, among other things, that women be allowed to vote, an idea so radical at the time that even some supporters thought it went too far.",
+  "It took another seventy-two years. In August 1920, Tennessee became the thirty-sixth state to approve the Nineteenth Amendment, giving it enough states to become part of the Constitution. The amendment said that the right to vote could not be denied “on account of sex.” Even so, many women of color were still kept from voting by unfair state laws for decades afterward, until the Voting Rights Act of 1965."]},
+ phones:{title:"Passages A and B: Phones in school",paras:[
+  "<b>Passage A.</b> Banning phones during the school day helps students focus. When phones are out of reach, students spend less time checking messages and more time paying attention in class. Several schools that have tried bans report that students also talk with each other more at lunch.",
+  "<b>Passage B.</b> A total phone ban ignores how students actually use their phones. Many use them to check assignments, look up information, or contact parents about rides and emergencies. Instead of banning phones, schools should teach students when and how to use them responsibly."]},
+ tardigrade:{title:"Water bears",paras:[
+  "Tardigrades, sometimes called water bears, are tiny animals about half a millimeter long. They live almost everywhere, from mountaintops to the deep sea, often in the thin film of water on moss. What makes them famous is their toughness. When their surroundings dry out, tardigrades pull in their legs, lose nearly all the water in their bodies, and curl into a dry shell called a tun. In this state they can survive extreme cold, heat, and even the vacuum of space for a short time. Add water, and many of them wake up within hours.",
+  "Scientists study tardigrades hoping to learn how cells can survive drying out. That knowledge might someday help scientists preserve vaccines and medicines without refrigeration."]},
+ credit:{title:"Credit scores",paras:[
+  "A credit score is a three-digit number, usually between 300 and 850, that tells lenders how likely you are to repay borrowed money. The most important factor is payment history: paying bills on time, every time, raises your score, while late payments can lower it for years. Another major factor is how much of your available credit you use. Someone with a $1,000 credit card limit who owes $900 looks riskier than someone who owes $100.",
+  "A good score can save thousands of dollars. Lenders offer lower interest rates to people with high scores, which means smaller monthly payments on a car or a home. Some landlords and employers also check credit before making decisions."]},
+ trumpet:{title:"The audition",paras:[
+  "Jaylen's hands were shaking so hard that the sheet music rattled. He had practiced the trumpet solo for six weeks, but now, standing in front of three judges, he could barely remember the first note.",
+  "He closed his eyes and pictured his grandfather's garage, where he had practiced every evening while his grandfather fixed old radios and pretended not to listen. Jaylen took a breath and began. The first notes wobbled. By the middle, though, he wasn't thinking about the judges at all.",
+  "When he finished, one of them, a woman with silver glasses, wrote something down and nodded slowly."]},
+ coral:{title:"Coral bleaching",paras:[
+  "Coral reefs look like rocks, but they are built by living animals called coral polyps. Most reef-building corals depend on tiny algae that live inside their tissues. The algae make food from sunlight and share it with the coral, and they also give coral much of its color.",
+  "When ocean water stays too warm for too long, this partnership breaks down. Stressed corals push the algae out and turn white, a process called bleaching. A bleached coral is not dead, but it is starving. If temperatures return to normal quickly, the algae can come back. If the heat lasts, the coral may die, and the many fish that depend on the reef lose their home."]},
+ college:{title:"Starting at community college",paras:[
+  "Too many students treat community college as a second choice. In fact, it is often the smartest first step. Tuition at a public two-year college costs a fraction of what a four-year university charges, and many states have transfer agreements that guarantee certain credits will count toward a bachelor's degree. Smaller classes also mean students are more likely to get to know their instructors.",
+  "Community college is not perfect. Some students struggle to finish while working full time, and transferring takes careful planning. But for students who are unsure about a major, or who want to save money, starting at a community college can be a wise decision rather than a fallback."]},
+ morgan:{title:"Garrett Morgan",paras:[
+  "Garrett Morgan had only an elementary school education, but he became one of the most inventive people of his time. In 1916, when an explosion trapped workers in a tunnel under Lake Erie, Morgan put on a breathing hood he had invented and helped pull survivors out of the smoke-filled tunnel.",
+  "Several years later, after seeing a serious crash at an intersection, Morgan designed a traffic signal with a third position that stopped traffic in all directions, giving drivers and pedestrians time to clear the intersection. He received a patent for it in 1923. A similar warning pause between “stop” and “go” is still part of traffic lights today."]}
+};
+
+const SET3_R = [
+["r91","main_idea","hotspot","Which choice best states the main idea of the passage?",["A hotspot explains how the Hawaiian Islands formed and why they differ in age.","Kauai is the oldest Hawaiian island.","Most volcanoes form at the edges of plates.","Wind and rain wear down islands."],0,"It covers both paragraphs. The others are details."],
+["r92","detail","hotspot","According to the passage, which island is among the oldest?",["Kauai","The Big Island of Hawaii","The newest volcano","None; they are the same age"],0,"Paragraph 2 names Kauai, in the northwest, as among the oldest."],
+["r93","inference","hotspot","Why are the northwestern islands the most worn down?",["They have been exposed to wind and rain the longest.","They have the most active volcanoes.","They are closest to the hotspot.","They receive less rain."],0,"They are the oldest, so weather has had the most time to wear them down."],
+["r94","vocab","hotspot","As used in paragraph 1, “fixed” most nearly means",["staying in one place","repaired","decided ahead of time","dishonestly arranged"],0,"The plate moves over the hotspot, which stays put. “Repaired” is the common-meaning trap."],
+["r95","structure","hotspot","What is the main role of paragraph 2?",["It uses the idea in paragraph 1 to explain a pattern.","It argues against the hotspot idea.","It tells the history of Hawaii's people.","It introduces an unrelated topic."],0,"“This explains a pattern” connects the hotspot idea to the islands' ages."],
+["r96","inference","garden","How does the narrator feel during the first week in the apartment?",["Unhappy about the move","Excited to decorate","Curious about the neighbors","Proud of the new room"],0,"Keeping the blinds closed on a brick wall shows the narrator is unhappy."],
+["r97","inference","garden","Abuela's purpose in bringing the pots was most likely to",["give the narrator something to care for and help them adjust.","start a business selling plants.","block the view of the brick wall.","punish the narrator."],0,"The seeds need the narrator to “remember them,” and by the end the narrator opens the blinds."],
+["r98","detail","garden","What did the narrator do every morning?",["Gave the seeds a little water","Closed the blinds","Called Abuela","Moved the pots"],0,"“Every morning I gave them a little water.”"],
+["r99","main_idea","garden","Which choice best states the central idea of the passage?",["Small responsibilities can help someone adjust to change.","Plants need sunlight to grow.","Apartments are smaller than houses.","Grandparents always know best."],0,"Caring for the seeds goes along with the narrator's change in mood. D is too extreme."],
+["r100","purpose","garden","Why does the passage end by noting that the narrator “had stopped closing the blinds”?",["To show that the narrator's attitude had changed","To show the plants needed darkness","To explain why the room was cold","To show the narrator forgot about the plants"],0,"The blinds were closed at first. Opening them signals a happier, more open attitude."],
+["r101","detail","vote","According to the passage, what did Tennessee do in 1920?",["It became the thirty-sixth state to approve the Nineteenth Amendment.","It held the first women's rights convention.","It passed the Voting Rights Act.","It refused to approve the amendment."],0,"Paragraph 2 states this directly."],
+["r102","inference","vote","The passage suggests that in 1848, the idea of women voting was",["seen as extreme by many people","already accepted by most Americans","part of the Constitution","supported by every state"],0,"It was so radical that even some supporters thought it went too far."],
+["r103","vocab","vote","As used in paragraph 1, “radical” most nearly means",["extreme","popular","mathematical","old-fashioned"],0,"An idea that went “too far” for some supporters was extreme for its time."],
+["r104","purpose","vote","Why does the author include the final sentence about women of color?",["To show the amendment did not give all women the vote in practice","To argue the amendment was unnecessary","To describe the Seneca Falls convention","To explain how amendments are approved"],0,"“Even so” signals a limit to what the amendment achieved."],
+["r105","structure","vote","How is the passage mainly organized?",["In time order, from 1848 to 1965","As a comparison of two states","As a problem with several solutions","As a list of definitions"],0,"It moves from 1848 to 1920 to 1965."],
+["r106","purpose","phones","The main purpose of Passage A is to",["argue that phone bans help students.","explain how phones work.","describe what students eat at lunch.","list rules for using phones."],0,"Passage A says bans help students focus and talk more."],
+["r107","paired","phones","Which choice best describes how Passage B relates to Passage A?",["Passage B disagrees with a total ban and suggests a different approach.","Passage B fully supports Passage A.","Passage B provides more evidence that bans work.","Passage B is about a different topic."],0,"B argues against a total ban and proposes teaching responsible use."],
+["r108","detail","phones","According to Passage B, which is one way students use their phones?",["To contact parents about rides and emergencies","To play games during class","To avoid lunch","To call teachers at home"],0,"Passage B lists contacting parents about rides and emergencies."],
+["r109","paired","phones","Both authors are mainly concerned with",["how phones affect students' school day","the price of phones","how phones are made","whether parents should own phones"],0,"Both discuss phones and students at school, from different sides."],
+["r110","vocab","phones","As used in Passage B, “responsibly” most nearly means",["in a sensible, appropriate way","quickly","secretly","in a way that blames others"],0,"Teaching students when and how to use phones means teaching sensible use."],
+["r111","detail","tardigrade","According to the passage, a “tun” is",["the dried, curled-up state of a tardigrade","a type of moss","a deep-sea home","a kind of vaccine"],0,"Paragraph 1: they curl into a dry shell called a tun."],
+["r112","main_idea","tardigrade","Which choice best states the main idea of the passage?",["Tardigrades can survive extreme conditions by drying out, and scientists hope to learn from them.","Tardigrades live on moss.","Vaccines need refrigeration.","Tardigrades are half a millimeter long."],0,"It covers both their survival trick and why scientists study them."],
+["r113","inference","tardigrade","The passage suggests that, today, many vaccines and medicines",["need refrigeration to stay usable.","can survive in space.","are made from tardigrades.","never spoil."],0,"Preserving them “without refrigeration” would only matter if they now need it."],
+["r114","vocab","tardigrade","As used in paragraph 1, “toughness” most nearly means",["ability to survive harsh conditions","rough behavior","difficulty","muscle strength"],0,"The paragraph goes on to describe surviving cold, heat, and space."],
+["r115","purpose","tardigrade","What is the main purpose of paragraph 2?",["To explain why scientists study tardigrades","To describe where tardigrades live","To compare tardigrades with bears","To argue that refrigerators are wasteful"],0,"It explains what scientists hope to learn."],
+["r116","detail","credit","According to the passage, what is the most important factor in a credit score?",["Payment history","Income","Age","Number of credit cards"],0,"“The most important factor is payment history.”"],
+["r117","inference","credit","Why would someone who owes $900 on a $1,000 limit look riskier?",["Using most of their available credit may signal trouble repaying.","They have a higher limit than others.","They pay bills too early.","They have no credit history."],0,"The passage presents high credit use as a sign of risk to lenders."],
+["r118","main_idea","credit","Which choice best states the main idea of the passage?",["A credit score reflects how you handle borrowed money, and a good one can save you money.","Credit scores range from 300 to 850.","Landlords check credit.","Car payments are expensive."],0,"It covers what a score measures and why it matters."],
+["r119","purpose","credit","Why does the author include the example of the $1,000 limit?",["To illustrate how credit use affects a score","To recommend a specific credit card","To argue that credit cards are dangerous","To explain interest rates"],0,"It makes the idea of credit use concrete."],
+["r120","inference","credit","The author would most likely advise someone building credit to",["pay bills on time and keep card balances low.","avoid ever borrowing money.","use their full credit limit each month.","check their score only once."],0,"Those are the two factors the passage describes as most important."],
+["r121","inference","trumpet","At the start of the passage, Jaylen feels",["very nervous","bored","overconfident","angry at the judges"],0,"Shaking hands and forgetting the first note show nerves."],
+["r122","purpose","trumpet","Why does Jaylen picture his grandfather's garage?",["To calm himself by remembering a comfortable place","To remember how to fix radios","To avoid playing","To show he dislikes practicing"],0,"After picturing it, he takes a breath and begins."],
+["r123","inference","trumpet","The detail that his grandfather “pretended not to listen” suggests that his grandfather",["was quietly listening and supportive","disliked trumpet music","could not hear well","wanted Jaylen to stop"],0,"Pretending not to listen means he actually was listening."],
+["r124","vocab","trumpet","As used in paragraph 2, “wobbled” most nearly means",["were unsteady","were loud","were perfect","stopped"],0,"Nervous first notes would sound shaky."],
+["r125","inference","trumpet","The ending suggests that",["Jaylen's performance may have gone well.","Jaylen won first place.","the judges disliked the solo.","Jaylen forgot the music."],0,"A slow nod hints at approval. B is a bigger leap than the text supports."],
+["r126","detail","coral","According to the passage, what do algae give coral?",["Food and much of its color","Its rocky skeleton","Protection from fish","Cooler water"],0,"Paragraph 1: they share food and give coral much of its color."],
+["r127","main_idea","coral","Which choice best states the main idea of the passage?",["Corals depend on algae, and warm water can break that partnership and harm reefs.","Coral reefs look like rocks.","Fish live on reefs.","Algae make food from sunlight."],0,"It covers both the partnership and bleaching."],
+["r128","inference","coral","According to the passage, a bleached coral can recover if",["the water cools again soon","more fish arrive","it turns white","the algae stay away"],0,"“If temperatures return to normal quickly, the algae can come back.”"],
+["r129","vocab","coral","As used in paragraph 2, “partnership” most nearly means",["a relationship that benefits both sides","a business contract","a dance team","a competition"],0,"Coral and algae help each other."],
+["r130","structure","coral","How is the passage organized?",["It describes a relationship, then explains what happens when it breaks down.","It compares two oceans.","It tells a story in time order.","It lists questions and answers."],0,"Paragraph 1: the partnership. Paragraph 2: bleaching."],
+["r131","purpose","college","The main purpose of the passage is to",["argue that community college can be a smart first step.","describe the history of community colleges.","explain how to choose a major.","compare two universities."],0,"The author calls it “often the smartest first step.”"],
+["r132","detail","college","According to the passage, what do transfer agreements do?",["Guarantee that certain credits will count toward a bachelor's degree","Lower tuition at universities","Make classes smaller","Help students find jobs"],0,"Paragraph 1 says this directly."],
+["r133","purpose","college","Which sentence from the passage expresses an opinion?",["Too many students treat community college as a second choice.","Tuition at a public two-year college costs a fraction of a four-year university's.","Many states have transfer agreements.","Some students work full time."],0,"“Too many” is a judgment. The others can be checked."],
+["r134","inference","college","How does the author handle the drawbacks of community college?",["By admitting them but still supporting community college","By denying that there are any","By deciding community college is a bad idea","By ignoring them"],0,"“Community college is not perfect… But…”"],
+["r135","vocab","college","As used in paragraph 2, “fallback” most nearly means",["a backup option","a fall in grades","a mistake","a step backward in a dance"],0,"A “second choice” or backup plan."],
+["r136","main_idea","morgan","Which choice best states the main idea of the passage?",["Morgan, despite little schooling, created inventions that saved lives.","Morgan grew up near Lake Erie.","Traffic lights are yellow.","Tunnels are dangerous."],0,"Both paragraphs show his life-saving inventions."],
+["r137","detail","morgan","According to the passage, what led Morgan to design his traffic signal?",["Seeing a serious crash at an intersection","A request from the city","The tunnel explosion","A school project"],0,"Paragraph 2 says he designed it after seeing a crash."],
+["r138","inference","morgan","The tunnel rescue suggests that Morgan",["was brave and trusted his own invention","worked for the city","was a trained firefighter","was afraid of tunnels"],0,"He wore his own hood into a smoke-filled tunnel to pull people out."],
+["r139","purpose","morgan","Why does the author mention that Morgan had only an elementary school education?",["To highlight how much he achieved with little formal schooling","To criticize schools of his time","To explain the traffic signal","To show he didn't like school"],0,"“But he became one of the most inventive people” contrasts with little schooling."],
+["r140","structure","morgan","How is the passage organized?",["It gives two examples of his inventions in time order.","It compares Morgan with another inventor.","It argues for better traffic laws.","It explains how breathing hoods work."],0,"The 1916 hood, then the 1923 signal."]
+];
+
+const SET3_M = [
+["m91","percents","What is 25% of 160?",["32","40","45","64"],1,"0.25 × 160 = 40."],
+["m92","percents","A $250 phone is on sale for 30% off. What is the sale price?",["$75","$175","$200","$220"],1,"You pay 70%: 0.70 × 250 = $175. ($75 is the discount.)"],
+["m93","percents","A $40,000 salary gets a 5% raise. What is the new salary?",["$40,500","$42,000","$44,000","$45,000"],1,"40,000 × 1.05 = 42,000."],
+["m94","percents","Maya got 45 out of 60 questions correct. What percent is that?",["45%","60%","75%","80%"],2,"45 ÷ 60 = 0.75 = 75%."],
+["m95","percents","A price rises from $75 to $90. What is the percent increase?",["15%","17%","20%","25%"],2,"(90 − 75) ÷ 75 = 15 ÷ 75 = 0.20 = 20%. Divide by the OLD price."],
+["m96","percents","At a shelter, the ratio of cats to dogs is 2:3. There are 18 dogs. How many cats are there?",["6","12","27","30"],1,"2/3 = c/18 → 3c = 36 → c = 12."],
+["m97","percents","5 pounds of apples cost $7.50. At the same price, how much do 8 pounds cost?",["$10.50","$12.00","$12.50","$15.00"],1,"7.50 ÷ 5 = $1.50 per pound; 1.50 × 8 = $12.00."],
+["m98","percents","What is 0.4 written as a fraction in lowest terms?",["1/4","2/5","4/5","4/100"],1,"0.4 = 4/10 = 2/5."],
+["m99","percents","A store buys an item for $20 and marks it up 60%. What is the selling price?",["$12","$26","$32","$80"],2,"20 × 1.60 = $32."],
+["m100","equations","Solve for x: 6x − 4 = 2x + 12",["2","3","4","8"],2,"Subtract 2x: 4x − 4 = 12. Add 4: 4x = 16. x = 4."],
+["m101","equations","Solve for x: 3(2x + 1) = 27",["3","4","4.33","13"],1,"Divide by 3: 2x + 1 = 9 → 2x = 8 → x = 4."],
+["m102","equations","Solve for x: (x + 5)/2 = 9",["2","4","13","23"],2,"Multiply by 2: x + 5 = 18 → x = 13."],
+["m103","equations","Solve: −4x ≥ 20",["x ≥ −5","x ≤ −5","x ≥ 5","x ≤ 5"],1,"Divide by −4 and FLIP the sign: x ≤ −5."],
+["m104","equations","Solve: 2x − 3 < 9",["x < 3","x < 6","x > 6","x < 12"],1,"Add 3: 2x < 12. Divide by 2: x < 6."],
+["m105","equations","The formula d = rt relates distance, rate, and time. Which equation is solved for t?",["t = dr","t = d/r","t = r/d","t = d − r"],1,"Divide both sides by r: t = d/r."],
+["m106","equations","If x + y = 12 and x − y = 2, what is y?",["2","5","7","10"],1,"Add: 2x = 14 → x = 7. Then 7 + y = 12 → y = 5."],
+["m107","equations","A phone repair costs $40 plus $15 for each part. A repair costs $85. How many parts were used?",["2","3","4","5"],1,"40 + 15p = 85 → 15p = 45 → p = 3."],
+["m108","equations","Three times a number, minus 4, equals 17. What is the number?",["4","7","13","21"],1,"3n − 4 = 17 → 3n = 21 → n = 7."],
+["m109","functions","What is the slope of the line through (0, 1) and (4, 9)?",["1/2","2","4","8"],1,"(9 − 1) ÷ (4 − 0) = 8 ÷ 4 = 2."],
+["m110","functions","What is the slope of y = −x + 7?",["−1","1","7","−7"],0,"−x means −1 · x, so the slope is −1."],
+["m111","functions","If h(x) = 3x² − 2, what is h(2)?",["4","10","16","34"],1,"3(4) − 2 = 12 − 2 = 10. Square first, then multiply."],
+["m112","functions","Which line has slope −2 and crosses the y-axis at (0, 4)?",["y = 4x − 2","y = −2x + 4","y = 2x + 4","y = −2x − 4"],1,"y = mx + b with m = −2 and b = 4."],
+["m113","functions","A table shows x = 0, 1, 2, 3 and y = 10, 7, 4, 1. Which equation fits?",["y = −3x + 10","y = 3x + 10","y = 10x − 3","y = −x + 10"],0,"y drops 3 each time (slope −3) and starts at 10 when x = 0."],
+["m114","functions","A phone plan costs C = 0.10t + 15, where t is the number of texts. What does 0.10 represent?",["The cost per text","The monthly base fee","The total cost","The number of texts"],0,"The number multiplying t is the rate per text; 15 is the base fee."],
+["m115","functions","Where does y = 5x + 10 cross the x-axis?",["(0, 10)","(−2, 0)","(2, 0)","(10, 0)"],1,"Set y = 0: 5x + 10 = 0 → x = −2."],
+["m116","functions","Which point lies on the line y = 2x − 3?",["(1, 1)","(2, 3)","(4, 5)","(0, 3)"],2,"Test x = 4: 2(4) − 3 = 5. ✓"],
+["m117","exponents","Simplify: (3x⁴)²",["3x⁸","9x⁸","9x⁶","6x⁸"],1,"Square both parts: 3² = 9 and (x⁴)² = x⁸."],
+["m118","exponents","Simplify: x⁹ ÷ x³",["x³","x⁶","x¹²","x²⁷"],1,"Dividing: subtract exponents, 9 − 3 = 6."],
+["m119","exponents","What is 4⁻²?",["−8","−16","1/16","1/8"],2,"Negative exponent flips: 1/4² = 1/16."],
+["m120","exponents","Simplify: (2x)³",["2x³","6x³","8x³","8x"],2,"2³ = 8 and x³: 8x³."],
+["m121","exponents","Expand: (x + 6)(x + 2)",["x² + 12","x² + 8x + 12","x² + 12x + 8","x² + 8x + 8"],1,"FOIL: x² + 2x + 6x + 12 = x² + 8x + 12."],
+["m122","exponents","Factor: x² − 8x + 15",["(x − 3)(x − 5)","(x + 3)(x + 5)","(x − 1)(x − 15)","(x + 3)(x − 5)"],0,"Multiply to 15, add to −8: −3 and −5."],
+["m123","exponents","Factor: x² − 36",["(x − 6)(x + 6)","(x − 6)²","(x − 18)(x + 2)","(x + 6)²"],0,"Difference of squares: (x − 6)(x + 6)."],
+["m124","exponents","Simplify: (5x² − 3x + 2) − (2x² + x − 4)",["3x² − 2x − 2","3x² − 4x + 6","7x² − 2x − 2","3x² − 4x − 2"],1,"Subtract every term: 5x² − 2x² = 3x²; −3x − x = −4x; 2 − (−4) = 6."],
+["m125","stats","What is the mean of 6, 9, 12, 15, 18?",["9","12","15","60"],1,"Sum = 60; 60 ÷ 5 = 12."],
+["m126","stats","What is the median of 11, 3, 8, 2, 14, 9?",["8","8.5","7.8","9"],1,"Sort: 2, 3, 8, 9, 11, 14. Middle two: (8 + 9) ÷ 2 = 8.5. (7.8 is about the mean.)"],
+["m127","stats","A bag has 3 green, 5 yellow, and 2 purple marbles. What is the probability of picking a marble that is NOT yellow?",["1/5","3/10","1/2","5/7"],2,"Not yellow: 3 + 2 = 5 of 10 = 1/2."],
+["m128","stats","You flip a coin and roll a die. What is the probability of getting heads and a 6?",["1/2","1/6","1/8","1/12"],3,"1/2 × 1/6 = 1/12."],
+["m129","stats","The mean of 4 test scores is 85. A fifth test score is 95. What is the new mean?",["86","87","88","90"],1,"Total = 4 × 85 = 340. Add 95: 435. 435 ÷ 5 = 87."],
+["m130","stats","For the data 5, 5, 6, 7, 30, which statement is true?",["The mean is greater than the median.","The median is greater than the mean.","The mean and median are equal.","The mode is greater than the mean."],0,"Mean = 53 ÷ 5 = 10.6; median = 6. The outlier 30 pulls the mean up."],
+["m131","stats","In a class of 30 students, 12 have a dog. What percent have a dog?",["12%","30%","36%","40%"],3,"12 ÷ 30 = 0.40 = 40%."],
+["m132","geometry","A triangle has a base of 12 and a height of 5. What is its area?",["17","30","60","120"],1,"½ × 12 × 5 = 30. Don't forget the ½ (60 is the trap)."],
+["m133","geometry","A circle has a diameter of 14. What is its area?",["14π","49π","196π","7π"],1,"Radius = 14 ÷ 2 = 7. Area = π × 7² = 49π."],
+["m134","geometry","What is the circumference of a circle with radius 9?",["9π","18π","81π","36π"],1,"C = 2πr = 18π. (81π is the area.)"],
+["m135","geometry","A right triangle has legs of 5 and 12. How long is the hypotenuse?",["13","17","7","169"],0,"25 + 144 = 169, and √169 = 13."],
+["m136","geometry","A right triangle has a hypotenuse of 10 and one leg of 6. How long is the other leg?",["4","8","11.7","16"],1,"Subtract when finding a leg: 100 − 36 = 64, and √64 = 8."],
+["m137","geometry","What is the perimeter of a rectangle that is 7 by 4?",["11","22","28","44"],1,"2(7 + 4) = 22. (28 is the area.)"],
+["m138","geometry","A right triangle has one angle of 35°. What is the third angle?",["45°","55°","65°","145°"],1,"180 − 90 − 35 = 55°."],
+["m139","geometry","What is the volume of a cube with sides of 3?",["9","18","27","54"],2,"3 × 3 × 3 = 27."],
+["m140","geometry","A room is 12 feet by 10 feet. Carpet costs $3 per square foot. How much does carpet for the room cost?",["$66","$132","$360","$440"],2,"Area = 120 square feet; 120 × 3 = $360."]
+];
+Object.assign(PASSAGES, SET3_P);
+SET3_W.forEach(([id,topic,prompt,options,a,explain])=>BANK.push({id,test:"writing",topic,prompt,options,a,explain}));
+SET3_R.forEach(([id,topic,passage,prompt,options,a,explain])=>BANK.push({id,test:"reading",topic,passage,prompt,options,a,explain}));
+SET3_M.forEach(([id,topic,prompt,options,a,explain])=>BANK.push({id,test:"math",topic,prompt,options,a,explain}));
+
 const BYID = Object.fromEntries(BANK.map(q=>[q.id,q]));
 
 
@@ -632,7 +831,10 @@ function renderHome(){
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 const FULL_N={writing:25,math:20}, READING_PASSAGES=4, DRILL_N=8;
 function seenSet(){ return new Set(((S.me&&S.me.attempts)||[]).flatMap(a=>(a.answers||[]).map(x=>x.q))); }
-function pickFrom(pool,n,seen){ const fresh=shuffle(pool.filter(q=>!seen.has(q.id))), old=shuffle(pool.filter(q=>seen.has(q.id))); return fresh.concat(old).slice(0,n); }
+function missedSet(){ const last={}; ((S.me&&S.me.attempts)||[]).forEach(a=>(a.answers||[]).forEach(x=>{last[x.q]=x.right;})); return new Set(Object.keys(last).filter(k=>!last[k])); }
+function pickFrom(pool,n,seen){ const missed=missedSet();
+  const fresh=shuffle(pool.filter(q=>!seen.has(q.id))), miss=shuffle(pool.filter(q=>seen.has(q.id)&&missed.has(q.id))), rest=shuffle(pool.filter(q=>seen.has(q.id)&&!missed.has(q.id)));
+  return fresh.concat(miss,rest).slice(0,n); }
 function groupByPassage(qs){ const order=[]; const by={}; qs.forEach(q=>{ if(!by[q.passage]){by[q.passage]=[];order.push(q.passage);} by[q.passage].push(q); }); return order.flatMap(p=>by[p]); }
 function buildFull(test,seen){
   const pool=BANK.filter(q=>q.test===test);
@@ -655,7 +857,7 @@ function startRun(test,mode,topics){
   let qs;
   if(mode==="full") qs=buildFull(test,seen);
   else { qs=pickFrom(BANK.filter(q=>q.test===test&&topics.includes(q.topic)),DRILL_N,seen); qs = test==="reading"? groupByPassage(qs) : shuffle(qs); }
-  const items=qs.map(q=>({id:q.id, order: test==="writing"? q.options.map((_,i)=>i) : shuffle(q.options.map((_,i)=>i))}));
+  const items=qs.map(q=>({id:q.id, order: q.options[0]===NC ? [0].concat(shuffle(q.options.map((_,i)=>i).slice(1))) : shuffle(q.options.map((_,i)=>i))}));
   S.run={test,mode,topics,items,i:0,answers:[],choice:null,started:Date.now(),qStart:Date.now()};
   render(); window.scrollTo(0,0);
 }
